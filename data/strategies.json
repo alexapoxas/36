@@ -2,7 +2,6 @@
   {
     "id": "str_1_2",
     "name_key": "strategy.str_1_2.name",
-    "description_key": "strategy.str_1_2.description",
     "construction": {
       "type": "sequence",
       "items": [
@@ -16,7 +15,23 @@
         }
       ]
     },
-    "example_situation_ids": [],
+    "essence_key": "strategy.str_1_2.essence",
+    "opportunity_key": "strategy.str_1_2.opportunity",
+    "interaction_key": "strategy.str_1_2.interaction",
+    "difference_from_sum_key": "strategy.str_1_2.difference_from_sum",
+    "works_when_key": "strategy.str_1_2.works_when",
+    "fails_when_key": "strategy.str_1_2.fails_when",
+    "examples": [
+      {
+        "text_key": "strategy.str_1_2.example_1.text",
+        "breakdown_key": "strategy.str_1_2.example_1.breakdown"
+      },
+      {
+        "text_key": "strategy.str_1_2.example_2.text",
+        "breakdown_key": "strategy.str_1_2.example_2.breakdown"
+      }
+    ],
+    "summary_key": "strategy.str_1_2.summary",
     "verified": false
   }
 ]
