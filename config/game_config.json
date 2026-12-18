@@ -4,9 +4,11 @@
   "default_language": "ru_ru",
 
   "unlock": {
-    "_status": "open (Q-01)",
-    "min_studied_stratagems": 2,
-    "require_first_strategy_found_in_3_1": true
+    "_status": "alpha 0.0.1: docs/alpha-decisions.md, раздел 2 (заменяет временное значение Q-01 для альфы)",
+    "recognition_min_studied": 1,
+    "strategies_min_studied": 2,
+    "practice_min_opened_strategies": 1,
+    "game_min_completed_practices": 1
   },
 
   "study_order": {
@@ -16,9 +18,11 @@
   },
 
   "text_limits": {
-    "_status": "approved (spec 5.1)",
+    "_status": "approved (spec 5.1); mode5_* — временно (W-06), равны лимитам режима 4",
     "mode4_warning_chars": 10000,
-    "mode4_hard_limit_chars": 25000
+    "mode4_hard_limit_chars": 25000,
+    "mode5_warning_chars": 10000,
+    "mode5_hard_limit_chars": 25000
   },
 
   "token_costs": {
@@ -62,6 +66,18 @@
     "mode6": "stub",
     "google_auth": false,
     "sync": false
+  },
+
+  "construction_match": {
+    "_status": "temporary (A-10, W-01)",
+    "parallel_order_matters": false,
+    "flatten_nested_blocks": true,
+    "expand_strategy_leaves": false
+  },
+
+  "constructor": {
+    "_status": "alpha (docs/alpha-decisions.md, раздел 5): повтор стратагемы запрещён",
+    "allow_repeated_stratagems": false
   },
 
   "strategy_guess_matching": {
