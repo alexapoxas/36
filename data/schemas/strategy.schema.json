@@ -2,24 +2,103 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "strategy.schema.json",
   "title": "База №3 - стратегии",
-  "description": "Файл data/strategies.json: описанные стратегии. База пополняется вручную, все возможные комбинации автоматически не генерируются. Личные конструкции пользователя (4.3) хранятся отдельно и сюда не попадают.",
+  "description": "Файл data/strategies.json: описанные стратегии. База пополняется вручную, все возможные комбинации автоматически не генерируются. Личные конструкции пользователя (4.3) хранятся отдельно и сюда не попадают. Состав и порядок показываются из construction, отдельного текста для них нет. Приписка к примерам - общий ключ ui.strategy.examples_disclaimer.",
   "type": "array",
   "items": {
     "type": "object",
     "properties": {
-      "id": { "$ref": "common.schema.json#/$defs/strategyId" },
-      "name_key": { "$ref": "common.schema.json#/$defs/langKey" },
-      "description_key": { "$ref": "common.schema.json#/$defs/langKey" },
-      "construction": { "$ref": "common.schema.json#/$defs/construction" },
-      "example_situation_ids": {
-        "type": "array",
-        "items": { "$ref": "common.schema.json#/$defs/situationId" }
+      "id": {
+        "$ref": "common.schema.json#/$defs/strategyId"
       },
-      "verified": { "type": "boolean" }
+      "name_key": {
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "construction": {
+        "$ref": "common.schema.json#/$defs/construction"
+      },
+      "essence_key": {
+        "description": "Суть стратегии",
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "opportunity_key": {
+        "description": "Какую возможность использует стратегия",
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "interaction_key": {
+        "description": "Как стратагемы взаимодействуют, почему важен (или не важен) порядок",
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "difference_from_sum_key": {
+        "description": "Чем стратегия отличается от простой суммы входящих стратагем",
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "works_when_key": {
+        "description": "Когда работает",
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "fails_when_key": {
+        "description": "Когда не работает",
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "examples": {
+        "description": "Примеры применения, до трёх. У каждого текст ситуации и разбор по шагам. situation_id - ссылка на ситуацию базы №2, если пример там тоже есть.",
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "properties": {
+            "text_key": {
+              "$ref": "common.schema.json#/$defs/langKey"
+            },
+            "breakdown_key": {
+              "$ref": "common.schema.json#/$defs/langKey"
+            },
+            "situation_id": {
+              "$ref": "common.schema.json#/$defs/situationId"
+            }
+          },
+          "required": [
+            "text_key",
+            "breakdown_key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "summary_key": {
+        "description": "Короткий разбор: стратегия, шаги, связующее звено, что относится к тактике",
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "keyword_group_keys": {
+        "description": "Ключевые слова для простого сравнения названия и предположения игрока (альфа, решение 5 в alpha-decisions; изменение возможно в 1.0.1). Каждый элемент - ключ lang; строка по ключу - группа синонимов через '|', каждый синоним - начало слова (основа), например 'развед|выведа|сведени'. Группа найдена, если хотя бы одно слово текста игрока начинается с одной из основ. Пороги долей найденных групп - config.strategy_guess_matching.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "$ref": "common.schema.json#/$defs/langKey"
+        }
+      },
+      "icon_id": {
+        "description": "Иконка из data/icons.json. Пока заглушка.",
+        "$ref": "common.schema.json#/$defs/iconId"
+      },
+      "verified": {
+        "type": "boolean"
+      }
     },
     "required": [
-      "id", "name_key", "description_key", "construction",
-      "example_situation_ids", "verified"
+      "id",
+      "name_key",
+      "construction",
+      "essence_key",
+      "opportunity_key",
+      "interaction_key",
+      "difference_from_sum_key",
+      "works_when_key",
+      "fails_when_key",
+      "examples",
+      "summary_key",
+      "keyword_group_keys",
+      "verified"
     ],
     "additionalProperties": false
   }

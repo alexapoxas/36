@@ -8,29 +8,57 @@
   "items": {
     "type": "object",
     "properties": {
-      "id": { "$ref": "common.schema.json#/$defs/stratagemId" },
-      "hanzi": { "type": "string", "minLength": 1 },
-      "pinyin": { "type": "string", "minLength": 1 },
-      "name_key": { "$ref": "common.schema.json#/$defs/langKey" },
-      "essence_key": { "$ref": "common.schema.json#/$defs/langKey" },
-      "mechanism_key": { "$ref": "common.schema.json#/$defs/langKey" },
+      "id": {
+        "$ref": "common.schema.json#/$defs/stratagemId"
+      },
+      "hanzi": {
+        "type": "string",
+        "minLength": 1
+      },
+      "pinyin": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Необязательно: в альфе пиньинь не используется (решение Fil, W-C3)."
+      },
+      "name_key": {
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "essence_key": {
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "mechanism_key": {
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
       "differences": {
         "description": "Отличия от близких по смыслу стратагем",
         "type": "array",
         "items": {
           "type": "object",
           "properties": {
-            "stratagem_id": { "$ref": "common.schema.json#/$defs/stratagemId" },
-            "text_key": { "$ref": "common.schema.json#/$defs/langKey" }
+            "stratagem_id": {
+              "$ref": "common.schema.json#/$defs/stratagemId"
+            },
+            "text_key": {
+              "$ref": "common.schema.json#/$defs/langKey"
+            }
           },
-          "required": ["stratagem_id", "text_key"],
+          "required": [
+            "stratagem_id",
+            "text_key"
+          ],
           "additionalProperties": false
         }
       },
       "example_situation_ids": {
         "description": "Примеры применения из базы ситуаций",
         "type": "array",
-        "items": { "$ref": "common.schema.json#/$defs/situationId" }
+        "items": {
+          "$ref": "common.schema.json#/$defs/situationId"
+        }
+      },
+      "image_id": {
+        "description": "Иллюстрация стратагемы из data/icons.json. Пока заглушка.",
+        "$ref": "common.schema.json#/$defs/iconId"
       },
       "verified": {
         "description": "true только после проверки человеком по источникам",
@@ -38,8 +66,14 @@
       }
     },
     "required": [
-      "id", "hanzi", "pinyin", "name_key", "essence_key",
-      "mechanism_key", "differences", "example_situation_ids", "verified"
+      "id",
+      "hanzi",
+      "name_key",
+      "essence_key",
+      "mechanism_key",
+      "differences",
+      "example_situation_ids",
+      "verified"
     ],
     "additionalProperties": false
   }
