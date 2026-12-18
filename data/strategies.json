@@ -73,6 +73,10 @@
       {
         "text_key": "strategy.str_2_3.example_2.text",
         "breakdown_key": "strategy.str_2_3.example_2.breakdown"
+      },
+      {
+        "text_key": "strategy.str_2_3.example_3.text",
+        "breakdown_key": "strategy.str_2_3.example_3.breakdown"
       }
     ],
     "summary_key": "strategy.str_2_3.summary",
@@ -115,6 +119,10 @@
       {
         "text_key": "strategy.str_3_1.example_2.text",
         "breakdown_key": "strategy.str_3_1.example_2.breakdown"
+      },
+      {
+        "text_key": "strategy.str_3_1.example_3.text",
+        "breakdown_key": "strategy.str_3_1.example_3.breakdown"
       }
     ],
     "summary_key": "strategy.str_3_1.summary",
@@ -162,6 +170,10 @@
       {
         "text_key": "strategy.str_1_2_3.example_2.text",
         "breakdown_key": "strategy.str_1_2_3.example_2.breakdown"
+      },
+      {
+        "text_key": "strategy.str_1_2_3.example_3.text",
+        "breakdown_key": "strategy.str_1_2_3.example_3.breakdown"
       }
     ],
     "summary_key": "strategy.str_1_2_3.summary",
