@@ -2,7 +2,6 @@
   {
     "id": 1,
     "hanzi": "瞒天过海",
-    "pinyin": "TODO",
     "name_key": "stratagem.1.name",
     "essence_key": "stratagem.1.essence",
     "mechanism_key": "stratagem.1.mechanism",
@@ -19,12 +18,12 @@
     "example_situation_ids": [
       "sit_alpha_election"
     ],
+    "image_id": "icon_placeholder_stratagem",
     "verified": false
   },
   {
     "id": 2,
     "hanzi": "围魏救赵",
-    "pinyin": "TODO",
     "name_key": "stratagem.2.name",
     "essence_key": "stratagem.2.essence",
     "mechanism_key": "stratagem.2.mechanism",
@@ -41,12 +40,12 @@
     "example_situation_ids": [
       "sit_alpha_burger_king"
     ],
+    "image_id": "icon_placeholder_stratagem",
     "verified": false
   },
   {
     "id": 3,
     "hanzi": "借刀杀人",
-    "pinyin": "TODO",
     "name_key": "stratagem.3.name",
     "essence_key": "stratagem.3.essence",
     "mechanism_key": "stratagem.3.mechanism",
@@ -63,39 +62,7 @@
     "example_situation_ids": [
       "sit_alpha_droppers"
     ],
-    "verified": false
-  },
-  {
-    "id": 34,
-    "hanzi": "苦肉计",
-    "pinyin": "kǔ ròu jì",
-    "name_key": "stratagem.34.name",
-    "essence_key": "stratagem.34.essence",
-    "mechanism_key": "stratagem.34.mechanism",
-    "differences": [],
-    "example_situation_ids": [],
-    "verified": false
-  },
-  {
-    "id": 35,
-    "hanzi": "连环计",
-    "pinyin": "lián huán jì",
-    "name_key": "stratagem.35.name",
-    "essence_key": "stratagem.35.essence",
-    "mechanism_key": "stratagem.35.mechanism",
-    "differences": [],
-    "example_situation_ids": [],
-    "verified": false
-  },
-  {
-    "id": 36,
-    "hanzi": "走为上",
-    "pinyin": "zǒu wéi shàng",
-    "name_key": "stratagem.36.name",
-    "essence_key": "stratagem.36.essence",
-    "mechanism_key": "stratagem.36.mechanism",
-    "differences": [],
-    "example_situation_ids": [],
+    "image_id": "icon_placeholder_stratagem",
     "verified": false
   }
 ]
