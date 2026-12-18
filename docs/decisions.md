@@ -71,6 +71,7 @@
 - **W-07** 2026-12-18 — architect — Что сохраняется в личной аналитике 4.1: каждая отправка режимов 4 и 5, только последняя, или ничего? — Не блокирует (временно: каждая отправка, A-18).
 - **W-08** 2026-12-18 — architect — Целевые платформы версии 1.0.0 (Windows / macOS / Linux / Android / iOS) и UI-фреймворк. От этого зависят shell, хранение данных и выбор локальной LLM (Q-08). — Блокирует shell и сборку.
 - **W-09** 2026-12-18 — architect — Система сборки и фреймворк тестов: варианты в `docs/contracts.md`, раздел 12. — Блокирует начало кода core-dev и tester.
+- **W-10** 2026-12-18 — content-author — Где хранить в карточке стратегии суть, взаимодействие, примеры и разбор? — РЕШЕНО (Fil, 2026-12-18): схема `strategy.schema.json` расширена отдельными полями по образцу стратагем (`essence_key`, `opportunity_key`, `interaction_key`, `difference_from_sum_key`, `works_when_key`, `fails_when_key`, `examples` до трёх с `text_key` и `breakdown_key`, `summary_key`); `description_key` и `example_situation_ids` убраны. Структуру `Strategy` в `docs/contracts.md` нужно обновить (architect).
 
 ## 6. Журнал изменений
 
