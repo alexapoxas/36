@@ -1,1 +1,525 @@
-[]
+[
+  {
+    "id": "sit_alpha_election",
+    "title_key": "situation.alpha_election.title",
+    "text_key": "situation.alpha_election.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 1,
+      "additional": [],
+      "explanation_key": "situation.alpha_election.explanation",
+      "confusable": []
+    },
+    "illustrates_stratagem_ids": [
+      1
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_alpha_burger_king",
+    "title_key": "situation.alpha_burger_king.title",
+    "text_key": "situation.alpha_burger_king.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 2,
+      "additional": [],
+      "explanation_key": "situation.alpha_burger_king.explanation",
+      "confusable": []
+    },
+    "illustrates_stratagem_ids": [
+      2
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_alpha_droppers",
+    "title_key": "situation.alpha_droppers.title",
+    "text_key": "situation.alpha_droppers.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 3,
+      "additional": [],
+      "explanation_key": "situation.alpha_droppers.explanation",
+      "confusable": []
+    },
+    "illustrates_stratagem_ids": [
+      3
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_r1_annual_maneuvers",
+    "title_key": "situation.r1_annual_maneuvers.title",
+    "text_key": "situation.r1_annual_maneuvers.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 1,
+      "additional": [],
+      "explanation_key": "situation.r1_annual_maneuvers.explanation",
+      "confusable": [
+        {
+          "stratagem_id": 6,
+          "explanation_key": "situation.r1_annual_maneuvers.confusable.6"
+        }
+      ]
+    },
+    "illustrates_stratagem_ids": [
+      1
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_r1_square_fence",
+    "title_key": "situation.r1_square_fence.title",
+    "text_key": "situation.r1_square_fence.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 1,
+      "additional": [],
+      "explanation_key": "situation.r1_square_fence.explanation",
+      "confusable": [
+        {
+          "stratagem_id": 2,
+          "explanation_key": "situation.r1_square_fence.confusable.2"
+        }
+      ]
+    },
+    "illustrates_stratagem_ids": [
+      1
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_r1_terms_update",
+    "title_key": "situation.r1_terms_update.title",
+    "text_key": "situation.r1_terms_update.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 1,
+      "additional": [],
+      "explanation_key": "situation.r1_terms_update.explanation",
+      "confusable": [
+        {
+          "stratagem_id": 3,
+          "explanation_key": "situation.r1_terms_update.confusable.3"
+        }
+      ]
+    },
+    "illustrates_stratagem_ids": [
+      1
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_r2_regional_counter",
+    "title_key": "situation.r2_regional_counter.title",
+    "text_key": "situation.r2_regional_counter.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 2,
+      "additional": [],
+      "explanation_key": "situation.r2_regional_counter.explanation",
+      "confusable": [
+        {
+          "stratagem_id": 6,
+          "explanation_key": "situation.r2_regional_counter.confusable.6"
+        }
+      ]
+    },
+    "illustrates_stratagem_ids": [
+      2
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_r2_counterattack",
+    "title_key": "situation.r2_counterattack.title",
+    "text_key": "situation.r2_counterattack.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 2,
+      "additional": [],
+      "explanation_key": "situation.r2_counterattack.explanation",
+      "confusable": [
+        {
+          "stratagem_id": 1,
+          "explanation_key": "situation.r2_counterattack.confusable.1"
+        }
+      ]
+    },
+    "illustrates_stratagem_ids": [
+      2
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_r2_rent_talks",
+    "title_key": "situation.r2_rent_talks.title",
+    "text_key": "situation.r2_rent_talks.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 2,
+      "additional": [],
+      "explanation_key": "situation.r2_rent_talks.explanation",
+      "confusable": [
+        {
+          "stratagem_id": 3,
+          "explanation_key": "situation.r2_rent_talks.confusable.3"
+        }
+      ]
+    },
+    "illustrates_stratagem_ids": [
+      2
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_r3_noise_complaint",
+    "title_key": "situation.r3_noise_complaint.title",
+    "text_key": "situation.r3_noise_complaint.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 3,
+      "additional": [],
+      "explanation_key": "situation.r3_noise_complaint.explanation",
+      "confusable": [
+        {
+          "stratagem_id": 2,
+          "explanation_key": "situation.r3_noise_complaint.confusable.2"
+        }
+      ]
+    },
+    "illustrates_stratagem_ids": [
+      3
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_r3_planted_list",
+    "title_key": "situation.r3_planted_list.title",
+    "text_key": "situation.r3_planted_list.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 3,
+      "additional": [],
+      "explanation_key": "situation.r3_planted_list.explanation",
+      "confusable": [
+        {
+          "stratagem_id": 1,
+          "explanation_key": "situation.r3_planted_list.confusable.1"
+        }
+      ]
+    },
+    "illustrates_stratagem_ids": [
+      3
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_r3_marketplace_rules",
+    "title_key": "situation.r3_marketplace_rules.title",
+    "text_key": "situation.r3_marketplace_rules.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 3,
+      "additional": [],
+      "explanation_key": "situation.r3_marketplace_rules.explanation",
+      "confusable": [
+        {
+          "stratagem_id": 2,
+          "explanation_key": "situation.r3_marketplace_rules.confusable.2"
+        }
+      ]
+    },
+    "illustrates_stratagem_ids": [
+      3
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_rp_1_2_report_meetings",
+    "title_key": "situation.rp_1_2_report_meetings.title",
+    "text_key": "situation.rp_1_2_report_meetings.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 1,
+      "additional": [
+        2
+      ],
+      "explanation_key": "situation.rp_1_2_report_meetings.explanation",
+      "confusable": [
+        {
+          "stratagem_id": 6,
+          "explanation_key": "situation.rp_1_2_report_meetings.confusable.6"
+        }
+      ]
+    },
+    "illustrates_stratagem_ids": [
+      1,
+      2
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_rp_2_3_union",
+    "title_key": "situation.rp_2_3_union.title",
+    "text_key": "situation.rp_2_3_union.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 2,
+      "additional": [
+        3
+      ],
+      "explanation_key": "situation.rp_2_3_union.explanation",
+      "confusable": [
+        {
+          "stratagem_id": 1,
+          "explanation_key": "situation.rp_2_3_union.confusable.1"
+        }
+      ]
+    },
+    "illustrates_stratagem_ids": [
+      2,
+      3
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_rp_1_3_transfer",
+    "title_key": "situation.rp_1_3_transfer.title",
+    "text_key": "situation.rp_1_3_transfer.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 1,
+      "additional": [
+        3
+      ],
+      "explanation_key": "situation.rp_1_3_transfer.explanation",
+      "confusable": [
+        {
+          "stratagem_id": 2,
+          "explanation_key": "situation.rp_1_3_transfer.confusable.2"
+        }
+      ]
+    },
+    "illustrates_stratagem_ids": [
+      1,
+      3
+    ],
+    "illustrates_strategy_ids": [],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_task_delivery",
+    "title_key": "situation.task_delivery.title",
+    "text_key": "situation.task_delivery.text",
+    "modes": [
+      "3.2"
+    ],
+    "task_3_2": {
+      "task_key": "situation.task_delivery.task",
+      "reference_solution": {
+        "type": "sequence",
+        "items": [
+          {
+            "type": "stratagem",
+            "id": 1
+          },
+          {
+            "type": "stratagem",
+            "id": 2
+          }
+        ]
+      },
+      "correct_explanation_key": "situation.task_delivery.correct",
+      "incorrect_breakdown_key": "situation.task_delivery.incorrect"
+    },
+    "illustrates_stratagem_ids": [
+      1,
+      2
+    ],
+    "illustrates_strategy_ids": [
+      "str_1_2"
+    ],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_task_budget",
+    "title_key": "situation.task_budget.title",
+    "text_key": "situation.task_budget.text",
+    "modes": [
+      "3.2"
+    ],
+    "task_3_2": {
+      "task_key": "situation.task_budget.task",
+      "reference_solution": {
+        "type": "sequence",
+        "items": [
+          {
+            "type": "stratagem",
+            "id": 2
+          },
+          {
+            "type": "stratagem",
+            "id": 3
+          }
+        ]
+      },
+      "correct_explanation_key": "situation.task_budget.correct",
+      "incorrect_breakdown_key": "situation.task_budget.incorrect"
+    },
+    "illustrates_stratagem_ids": [
+      2,
+      3
+    ],
+    "illustrates_strategy_ids": [
+      "str_2_3"
+    ],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_task_startup",
+    "title_key": "situation.task_startup.title",
+    "text_key": "situation.task_startup.text",
+    "modes": [
+      "3.2"
+    ],
+    "task_3_2": {
+      "task_key": "situation.task_startup.task",
+      "reference_solution": {
+        "type": "sequence",
+        "items": [
+          {
+            "type": "stratagem",
+            "id": 1
+          },
+          {
+            "type": "stratagem",
+            "id": 2
+          },
+          {
+            "type": "stratagem",
+            "id": 3
+          }
+        ]
+      },
+      "correct_explanation_key": "situation.task_startup.correct",
+      "incorrect_breakdown_key": "situation.task_startup.incorrect"
+    },
+    "illustrates_stratagem_ids": [
+      1,
+      2,
+      3
+    ],
+    "illustrates_strategy_ids": [
+      "str_1_2_3"
+    ],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  },
+  {
+    "id": "sit_practice_two_deliveries",
+    "title_key": "situation.practice_two_deliveries.title",
+    "text_key": "situation.practice_two_deliveries.text",
+    "modes": [
+      "4",
+      "5"
+    ],
+    "briefing": {
+      "role_key": "situation.practice_two_deliveries.briefing.role",
+      "participants_key": "situation.practice_two_deliveries.briefing.participants",
+      "objects_key": "situation.practice_two_deliveries.briefing.objects",
+      "resources_key": "situation.practice_two_deliveries.briefing.resources",
+      "circumstances_key": "situation.practice_two_deliveries.briefing.circumstances",
+      "constraints_key": "situation.practice_two_deliveries.briefing.constraints"
+    },
+    "goal_key": "situation.practice_two_deliveries.goal",
+    "prepared_analysis_key": "situation.practice_two_deliveries.analysis",
+    "practice_4": {
+      "reference_solution": {
+        "type": "sequence",
+        "items": [
+          {
+            "type": "stratagem",
+            "id": 1
+          },
+          {
+            "type": "stratagem",
+            "id": 2
+          }
+        ]
+      },
+      "reference_explanation_key": "situation.practice_two_deliveries.reference_explanation"
+    },
+    "illustrates_stratagem_ids": [
+      1,
+      2
+    ],
+    "illustrates_strategy_ids": [
+      "str_1_2"
+    ],
+    "icon_id": "icon_placeholder_situation",
+    "verified": false
+  }
+]

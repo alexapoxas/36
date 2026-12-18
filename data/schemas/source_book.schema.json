@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source_book.schema.json",
+  "title": "Источники: книги",
+  "description": "Файл data/sources/*/books.json. Библиографические данные - точная ссылка на источник, а не текст интерфейса, поэтому хранятся строками на языке издания (вопрос W-S2).",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^book_[a-z0-9_]+$"
+      },
+      "author": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "original": {
+        "type": "string"
+      },
+      "publisher": {
+        "type": "string"
+      },
+      "language": {
+        "type": "string",
+        "pattern": "^[a-z]{2}$"
+      },
+      "covers_stratagems": {
+        "type": "array",
+        "items": {
+          "$ref": "common.schema.json#/$defs/stratagemId"
+        },
+        "uniqueItems": true
+      },
+      "access": {
+        "description": "full_text - полный текст был в работе",
+        "enum": [
+          "full_text",
+          "publisher_sample",
+          "review",
+          "none"
+        ]
+      },
+      "urls": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "author",
+      "title",
+      "language",
+      "access",
+      "urls"
+    ],
+    "additionalProperties": false
+  }
+}

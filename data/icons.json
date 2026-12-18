@@ -1,0 +1,173 @@
+[
+  {
+    "id": "icon_placeholder_stratagem",
+    "file": "data/images/placeholders/stratagem.svg",
+    "usage": [
+      "stratagem"
+    ],
+    "name_key": "icon.placeholder_stratagem.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_placeholder_strategy",
+    "file": "data/images/placeholders/strategy.svg",
+    "usage": [
+      "strategy"
+    ],
+    "name_key": "icon.placeholder_strategy.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_placeholder_situation",
+    "file": "data/images/placeholders/situation.svg",
+    "usage": [
+      "situation"
+    ],
+    "name_key": "icon.placeholder_situation.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_compass",
+    "file": "data/images/user_icons/compass.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.compass.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_mountain",
+    "file": "data/images/user_icons/mountain.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.mountain.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_river",
+    "file": "data/images/user_icons/river.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.river.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_bridge",
+    "file": "data/images/user_icons/bridge.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.bridge.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_key",
+    "file": "data/images/user_icons/key.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.key.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_shield",
+    "file": "data/images/user_icons/shield.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.shield.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_lantern",
+    "file": "data/images/user_icons/lantern.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.lantern.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_tower",
+    "file": "data/images/user_icons/tower.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.tower.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_path",
+    "file": "data/images/user_icons/path.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.path.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_eye",
+    "file": "data/images/user_icons/eye.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.eye.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_knot",
+    "file": "data/images/user_icons/knot.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.knot.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_wave",
+    "file": "data/images/user_icons/wave.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.wave.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_scales",
+    "file": "data/images/user_icons/scales.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.scales.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_chess",
+    "file": "data/images/user_icons/chess.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.chess.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_door",
+    "file": "data/images/user_icons/door.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.door.name",
+    "placeholder": true
+  },
+  {
+    "id": "icon_mask",
+    "file": "data/images/user_icons/mask.svg",
+    "usage": [
+      "user_pick"
+    ],
+    "name_key": "icon.mask.name",
+    "placeholder": true
+  }
+]

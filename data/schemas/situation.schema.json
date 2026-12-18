@@ -7,26 +7,51 @@
   "items": {
     "type": "object",
     "properties": {
-      "id": { "$ref": "common.schema.json#/$defs/situationId" },
-      "title_key": { "$ref": "common.schema.json#/$defs/langKey" },
-      "text_key": { "$ref": "common.schema.json#/$defs/langKey" },
+      "id": {
+        "$ref": "common.schema.json#/$defs/situationId"
+      },
+      "title_key": {
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "text_key": {
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
       "modes": {
         "description": "Режимы, где ситуация используется: 2 - распознавание, 3.2 - задачи, 4 - практика, 5 - аналитик",
         "type": "array",
         "minItems": 1,
         "uniqueItems": true,
-        "items": { "enum": ["2", "3.2", "4", "5"] }
+        "items": {
+          "enum": [
+            "2",
+            "3.2",
+            "4",
+            "5"
+          ]
+        }
       },
       "briefing": {
         "description": "Вводные данные для режима 5. Каждый пункт необязателен.",
         "type": "object",
         "properties": {
-          "role_key": { "$ref": "common.schema.json#/$defs/langKey" },
-          "participants_key": { "$ref": "common.schema.json#/$defs/langKey" },
-          "objects_key": { "$ref": "common.schema.json#/$defs/langKey" },
-          "resources_key": { "$ref": "common.schema.json#/$defs/langKey" },
-          "circumstances_key": { "$ref": "common.schema.json#/$defs/langKey" },
-          "constraints_key": { "$ref": "common.schema.json#/$defs/langKey" }
+          "role_key": {
+            "$ref": "common.schema.json#/$defs/langKey"
+          },
+          "participants_key": {
+            "$ref": "common.schema.json#/$defs/langKey"
+          },
+          "objects_key": {
+            "$ref": "common.schema.json#/$defs/langKey"
+          },
+          "resources_key": {
+            "$ref": "common.schema.json#/$defs/langKey"
+          },
+          "circumstances_key": {
+            "$ref": "common.schema.json#/$defs/langKey"
+          },
+          "constraints_key": {
+            "$ref": "common.schema.json#/$defs/langKey"
+          }
         },
         "additionalProperties": false
       },
@@ -42,77 +67,188 @@
         "description": "Данные для режима 2. LLM в этом режиме не используется.",
         "type": "object",
         "properties": {
-          "primary": { "$ref": "common.schema.json#/$defs/stratagemId" },
+          "primary": {
+            "$ref": "common.schema.json#/$defs/stratagemId"
+          },
           "additional": {
             "type": "array",
             "uniqueItems": true,
-            "items": { "$ref": "common.schema.json#/$defs/stratagemId" }
+            "items": {
+              "$ref": "common.schema.json#/$defs/stratagemId"
+            }
           },
-          "explanation_key": { "$ref": "common.schema.json#/$defs/langKey" },
+          "explanation_key": {
+            "$ref": "common.schema.json#/$defs/langKey"
+          },
           "confusable": {
             "description": "Близкие и часто путаемые стратагемы с объяснением отличия",
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
-                "stratagem_id": { "$ref": "common.schema.json#/$defs/stratagemId" },
-                "explanation_key": { "$ref": "common.schema.json#/$defs/langKey" }
+                "stratagem_id": {
+                  "$ref": "common.schema.json#/$defs/stratagemId"
+                },
+                "explanation_key": {
+                  "$ref": "common.schema.json#/$defs/langKey"
+                }
               },
-              "required": ["stratagem_id", "explanation_key"],
+              "required": [
+                "stratagem_id",
+                "explanation_key"
+              ],
               "additionalProperties": false
             }
           }
         },
-        "required": ["primary", "additional", "explanation_key", "confusable"],
+        "required": [
+          "primary",
+          "additional",
+          "explanation_key",
+          "confusable"
+        ],
         "additionalProperties": false
       },
       "task_3_2": {
         "description": "Задача для режима 3.2. В версии 1.0.0 один подготовленный вариант решения.",
         "type": "object",
         "properties": {
-          "task_key": { "$ref": "common.schema.json#/$defs/langKey" },
-          "reference_solution": { "$ref": "common.schema.json#/$defs/construction" },
-          "correct_explanation_key": { "$ref": "common.schema.json#/$defs/langKey" },
-          "incorrect_breakdown_key": { "$ref": "common.schema.json#/$defs/langKey" }
+          "task_key": {
+            "$ref": "common.schema.json#/$defs/langKey"
+          },
+          "reference_solution": {
+            "$ref": "common.schema.json#/$defs/construction"
+          },
+          "correct_explanation_key": {
+            "$ref": "common.schema.json#/$defs/langKey"
+          },
+          "incorrect_breakdown_key": {
+            "$ref": "common.schema.json#/$defs/langKey"
+          }
         },
         "required": [
-          "task_key", "reference_solution",
-          "correct_explanation_key", "incorrect_breakdown_key"
+          "task_key",
+          "reference_solution",
+          "correct_explanation_key",
+          "incorrect_breakdown_key"
+        ],
+        "additionalProperties": false
+      },
+      "practice_4": {
+        "description": "Эталон для режима 4 (проверка по эталону без LLM в альфе). Эталон - один из хороших ответов: в бете LLM не считает другие конструкции ошибкой автоматически. В режиме 5 эталона нет.",
+        "type": "object",
+        "properties": {
+          "reference_solution": {
+            "$ref": "common.schema.json#/$defs/construction"
+          },
+          "reference_explanation_key": {
+            "$ref": "common.schema.json#/$defs/langKey"
+          }
+        },
+        "required": [
+          "reference_solution",
+          "reference_explanation_key"
         ],
         "additionalProperties": false
       },
       "illustrates_stratagem_ids": {
         "type": "array",
         "uniqueItems": true,
-        "items": { "$ref": "common.schema.json#/$defs/stratagemId" }
+        "items": {
+          "$ref": "common.schema.json#/$defs/stratagemId"
+        }
       },
       "illustrates_strategy_ids": {
         "type": "array",
         "uniqueItems": true,
-        "items": { "$ref": "common.schema.json#/$defs/strategyId" }
+        "items": {
+          "$ref": "common.schema.json#/$defs/strategyId"
+        }
       },
-      "verified": { "type": "boolean" }
+      "icon_id": {
+        "description": "Иконка из data/icons.json. Пока заглушка.",
+        "$ref": "common.schema.json#/$defs/iconId"
+      },
+      "verified": {
+        "type": "boolean"
+      }
     },
     "required": [
-      "id", "title_key", "text_key", "modes",
-      "illustrates_stratagem_ids", "illustrates_strategy_ids", "verified"
+      "id",
+      "title_key",
+      "text_key",
+      "modes",
+      "illustrates_stratagem_ids",
+      "illustrates_strategy_ids",
+      "verified"
     ],
     "allOf": [
       {
-        "if": { "properties": { "modes": { "contains": { "const": "2" } } } },
-        "then": { "required": ["recognition"] }
+        "if": {
+          "properties": {
+            "modes": {
+              "contains": {
+                "const": "2"
+              }
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "recognition"
+          ]
+        }
       },
       {
-        "if": { "properties": { "modes": { "contains": { "const": "3.2" } } } },
-        "then": { "required": ["task_3_2"] }
+        "if": {
+          "properties": {
+            "modes": {
+              "contains": {
+                "const": "3.2"
+              }
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "task_3_2"
+          ]
+        }
       },
       {
-        "if": { "properties": { "modes": { "contains": { "const": "4" } } } },
-        "then": { "required": ["goal_key", "prepared_analysis_key"] }
+        "if": {
+          "properties": {
+            "modes": {
+              "contains": {
+                "const": "4"
+              }
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "goal_key",
+            "prepared_analysis_key",
+            "practice_4"
+          ]
+        }
       },
       {
-        "if": { "properties": { "modes": { "contains": { "const": "5" } } } },
-        "then": { "required": ["briefing", "prepared_analysis_key"] }
+        "if": {
+          "properties": {
+            "modes": {
+              "contains": {
+                "const": "5"
+              }
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "briefing",
+            "prepared_analysis_key"
+          ]
+        }
       }
     ],
     "additionalProperties": false

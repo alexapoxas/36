@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "icon.schema.json",
+  "title": "Каталог иконок и картинок",
+  "description": "Файл data/icons.json. Картинки стратагем, иконки стратегий и ситуаций, список иконок для личных конструкций и ситуаций игрока. В альфе все файлы - заглушки (placeholder: true), их заменят рисунки автора.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "$ref": "common.schema.json#/$defs/iconId"
+      },
+      "file": {
+        "description": "Путь к файлу от корня репозитория",
+        "type": "string",
+        "pattern": "^data/images/[a-z0-9_/]+\\.(svg|png|webp)$"
+      },
+      "usage": {
+        "description": "stratagem - иллюстрация стратагемы; strategy и situation - заглушка по умолчанию для записей баз; user_pick - можно выбрать для своей конструкции или ситуации",
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "stratagem",
+            "strategy",
+            "situation",
+            "user_pick"
+          ]
+        }
+      },
+      "name_key": {
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "placeholder": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id",
+      "file",
+      "usage",
+      "name_key",
+      "placeholder"
+    ],
+    "additionalProperties": false
+  }
+}

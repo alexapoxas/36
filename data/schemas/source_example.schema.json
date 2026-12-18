@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source_example.schema.json",
+  "title": "Источники: примеры (разделы книги)",
+  "description": "Файл data/sources/*/examples.json. Одна запись = один раздел книги (N.M) или отдельный случай из вводной части главы (N.0, N.0b). Пересказ своими словами, без дополнений: чего нет в книге, того нет и здесь (null / пустой список). title_key - заголовок раздела, как в книге.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^ex_senger_[0-9]{2}_[0-9]{2}b?$"
+      },
+      "stratagem_ids": {
+        "description": "Первая - стратагема главы; дальше - другие, которые текст раздела прямо называет",
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "$ref": "common.schema.json#/$defs/stratagemId"
+        }
+      },
+      "kind": {
+        "description": "applied - применение; recommended - совет или замысел без описанного случая; formula_allusion - притча, к которой восходит формулировка; counter - распознавание, защита или неудача; not_example - раздел без конкретного случая (теория, обзор)",
+        "enum": [
+          "applied",
+          "recommended",
+          "formula_allusion",
+          "counter",
+          "not_example"
+        ]
+      },
+      "title_key": {
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "summary_key": {
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "manifestation_key": {
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "place_key": {
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "era_key": {
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "country_codes": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z]{2}$"
+        }
+      },
+      "year_from": {
+        "type": "integer"
+      },
+      "year_to": {
+        "type": "integer"
+      },
+      "domains": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "military",
+            "politics",
+            "diplomacy",
+            "business",
+            "law",
+            "everyday",
+            "family",
+            "literature",
+            "folklore",
+            "religion",
+            "sport",
+            "philosophy",
+            "science"
+          ]
+        }
+      },
+      "source": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string",
+            "pattern": "^book_[a-z0-9_]+$"
+          },
+          "section": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+b?$"
+          },
+          "heading_in_book": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "book_id",
+          "section"
+        ],
+        "additionalProperties": false
+      },
+      "editor_note": {
+        "description": "Служебная пометка для автора проекта (не для игрока): опечатки книги, сомнения, несколько случаев в одном разделе",
+        "type": "string"
+      },
+      "verified": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id",
+      "stratagem_ids",
+      "kind",
+      "title_key",
+      "summary_key",
+      "country_codes",
+      "domains",
+      "source",
+      "verified"
+    ],
+    "additionalProperties": false
+  }
+}
