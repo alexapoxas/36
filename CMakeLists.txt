@@ -35,7 +35,7 @@ target_include_directories(p36_logic PUBLIC
 set_target_properties(p36_logic PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 if(P36_BUILD_APP)
-    add_subdirectory(src/app)
+    include(src/app/app.cmake)
 endif()
 
 if(P36_BUILD_TESTS)
