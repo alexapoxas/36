@@ -1,35 +1,68 @@
 [
   {
-    "id": 36,
-    "hanzi": "走为上",
-    "pinyin": "zǒu wéi shàng",
-    "name_key": "stratagem.36.name",
-    "essence_key": "stratagem.36.essence",
-    "mechanism_key": "stratagem.36.mechanism",
-    "differences": [],
-    "example_situation_ids": [],
+    "id": 1,
+    "hanzi": "瞒天过海",
+    "name_key": "stratagem.1.name",
+    "essence_key": "stratagem.1.essence",
+    "mechanism_key": "stratagem.1.mechanism",
+    "differences": [
+      {
+        "stratagem_id": 6,
+        "text_key": "stratagem.1.diff.6"
+      },
+      {
+        "stratagem_id": 10,
+        "text_key": "stratagem.1.diff.10"
+      }
+    ],
+    "example_situation_ids": [
+      "sit_alpha_election"
+    ],
+    "image_id": "icon_placeholder_stratagem",
     "verified": false
   },
   {
-    "id": 35,
-    "hanzi": "连环计",
-    "pinyin": "lián huán jì",
-    "name_key": "stratagem.35.name",
-    "essence_key": "stratagem.35.essence",
-    "mechanism_key": "stratagem.35.mechanism",
-    "differences": [],
-    "example_situation_ids": [],
+    "id": 2,
+    "hanzi": "围魏救赵",
+    "name_key": "stratagem.2.name",
+    "essence_key": "stratagem.2.essence",
+    "mechanism_key": "stratagem.2.mechanism",
+    "differences": [
+      {
+        "stratagem_id": 6,
+        "text_key": "stratagem.2.diff.6"
+      },
+      {
+        "stratagem_id": 3,
+        "text_key": "stratagem.2.diff.3"
+      }
+    ],
+    "example_situation_ids": [
+      "sit_alpha_burger_king"
+    ],
+    "image_id": "icon_placeholder_stratagem",
     "verified": false
   },
   {
-    "id": 34,
-    "hanzi": "苦肉计",
-    "pinyin": "kǔ ròu jì",
-    "name_key": "stratagem.34.name",
-    "essence_key": "stratagem.34.essence",
-    "mechanism_key": "stratagem.34.mechanism",
-    "differences": [],
-    "example_situation_ids": [],
+    "id": 3,
+    "hanzi": "借刀杀人",
+    "name_key": "stratagem.3.name",
+    "essence_key": "stratagem.3.essence",
+    "mechanism_key": "stratagem.3.mechanism",
+    "differences": [
+      {
+        "stratagem_id": 2,
+        "text_key": "stratagem.3.diff.2"
+      },
+      {
+        "stratagem_id": 9,
+        "text_key": "stratagem.3.diff.9"
+      }
+    ],
+    "example_situation_ids": [
+      "sit_alpha_droppers"
+    ],
+    "image_id": "icon_placeholder_stratagem",
     "verified": false
   }
 ]

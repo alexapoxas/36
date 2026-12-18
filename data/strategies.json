@@ -24,7 +24,8 @@
     "examples": [
       {
         "text_key": "strategy.str_1_2.example_1.text",
-        "breakdown_key": "strategy.str_1_2.example_1.breakdown"
+        "breakdown_key": "strategy.str_1_2.example_1.breakdown",
+        "situation_id": "sit_task_delivery"
       },
       {
         "text_key": "strategy.str_1_2.example_2.text",
@@ -32,6 +33,146 @@
       }
     ],
     "summary_key": "strategy.str_1_2.summary",
+    "keyword_group_keys": [
+      "strategy.str_1_2.keywords.1",
+      "strategy.str_1_2.keywords.2",
+      "strategy.str_1_2.keywords.3",
+      "strategy.str_1_2.keywords.4"
+    ],
+    "icon_id": "icon_placeholder_strategy",
+    "verified": false
+  },
+  {
+    "id": "str_2_3",
+    "name_key": "strategy.str_2_3.name",
+    "construction": {
+      "type": "sequence",
+      "items": [
+        {
+          "type": "stratagem",
+          "id": 2
+        },
+        {
+          "type": "stratagem",
+          "id": 3
+        }
+      ]
+    },
+    "essence_key": "strategy.str_2_3.essence",
+    "opportunity_key": "strategy.str_2_3.opportunity",
+    "interaction_key": "strategy.str_2_3.interaction",
+    "difference_from_sum_key": "strategy.str_2_3.difference_from_sum",
+    "works_when_key": "strategy.str_2_3.works_when",
+    "fails_when_key": "strategy.str_2_3.fails_when",
+    "examples": [
+      {
+        "text_key": "strategy.str_2_3.example_1.text",
+        "breakdown_key": "strategy.str_2_3.example_1.breakdown",
+        "situation_id": "sit_task_budget"
+      },
+      {
+        "text_key": "strategy.str_2_3.example_2.text",
+        "breakdown_key": "strategy.str_2_3.example_2.breakdown"
+      }
+    ],
+    "summary_key": "strategy.str_2_3.summary",
+    "keyword_group_keys": [
+      "strategy.str_2_3.keywords.1",
+      "strategy.str_2_3.keywords.2",
+      "strategy.str_2_3.keywords.3",
+      "strategy.str_2_3.keywords.4"
+    ],
+    "icon_id": "icon_placeholder_strategy",
+    "verified": false
+  },
+  {
+    "id": "str_3_1",
+    "name_key": "strategy.str_3_1.name",
+    "construction": {
+      "type": "sequence",
+      "items": [
+        {
+          "type": "stratagem",
+          "id": 3
+        },
+        {
+          "type": "stratagem",
+          "id": 1
+        }
+      ]
+    },
+    "essence_key": "strategy.str_3_1.essence",
+    "opportunity_key": "strategy.str_3_1.opportunity",
+    "interaction_key": "strategy.str_3_1.interaction",
+    "difference_from_sum_key": "strategy.str_3_1.difference_from_sum",
+    "works_when_key": "strategy.str_3_1.works_when",
+    "fails_when_key": "strategy.str_3_1.fails_when",
+    "examples": [
+      {
+        "text_key": "strategy.str_3_1.example_1.text",
+        "breakdown_key": "strategy.str_3_1.example_1.breakdown"
+      },
+      {
+        "text_key": "strategy.str_3_1.example_2.text",
+        "breakdown_key": "strategy.str_3_1.example_2.breakdown"
+      }
+    ],
+    "summary_key": "strategy.str_3_1.summary",
+    "keyword_group_keys": [
+      "strategy.str_3_1.keywords.1",
+      "strategy.str_3_1.keywords.2",
+      "strategy.str_3_1.keywords.3",
+      "strategy.str_3_1.keywords.4"
+    ],
+    "icon_id": "icon_placeholder_strategy",
+    "verified": false
+  },
+  {
+    "id": "str_1_2_3",
+    "name_key": "strategy.str_1_2_3.name",
+    "construction": {
+      "type": "sequence",
+      "items": [
+        {
+          "type": "stratagem",
+          "id": 1
+        },
+        {
+          "type": "stratagem",
+          "id": 2
+        },
+        {
+          "type": "stratagem",
+          "id": 3
+        }
+      ]
+    },
+    "essence_key": "strategy.str_1_2_3.essence",
+    "opportunity_key": "strategy.str_1_2_3.opportunity",
+    "interaction_key": "strategy.str_1_2_3.interaction",
+    "difference_from_sum_key": "strategy.str_1_2_3.difference_from_sum",
+    "works_when_key": "strategy.str_1_2_3.works_when",
+    "fails_when_key": "strategy.str_1_2_3.fails_when",
+    "examples": [
+      {
+        "text_key": "strategy.str_1_2_3.example_1.text",
+        "breakdown_key": "strategy.str_1_2_3.example_1.breakdown",
+        "situation_id": "sit_task_startup"
+      },
+      {
+        "text_key": "strategy.str_1_2_3.example_2.text",
+        "breakdown_key": "strategy.str_1_2_3.example_2.breakdown"
+      }
+    ],
+    "summary_key": "strategy.str_1_2_3.summary",
+    "keyword_group_keys": [
+      "strategy.str_1_2_3.keywords.1",
+      "strategy.str_1_2_3.keywords.2",
+      "strategy.str_1_2_3.keywords.3",
+      "strategy.str_1_2_3.keywords.4",
+      "strategy.str_1_2_3.keywords.5"
+    ],
+    "icon_id": "icon_placeholder_strategy",
     "verified": false
   }
 ]

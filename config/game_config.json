@@ -62,5 +62,12 @@
     "mode6": "stub",
     "google_auth": false,
     "sync": false
+  },
+
+  "strategy_guess_matching": {
+    "_status": "open (alpha 0.0.1, may change in 1.0.1); format: data/schemas/strategy.schema.json, keyword_group_keys",
+    "close_min_share": 0.4,
+    "right_min_share": 0.7,
+    "synonym_separator": "|"
   }
 }

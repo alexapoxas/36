@@ -23,58 +23,99 @@
       "type": "string",
       "pattern": "^str_[a-z0-9_]+$"
     },
+    "iconId": {
+      "description": "Идентификатор иконки или картинки из data/icons.json",
+      "type": "string",
+      "pattern": "^icon_[a-z0-9_]+$"
+    },
     "construction": {
       "description": "Конструкция: дерево из стратагем, стратегий и блоков. sequence - последовательное применение, parallel - параллельное. Параллельный блок перемещается и хранится как единое целое.",
       "oneOf": [
-        { "$ref": "#/$defs/stratagemNode" },
-        { "$ref": "#/$defs/strategyNode" },
-        { "$ref": "#/$defs/sequenceNode" },
-        { "$ref": "#/$defs/parallelNode" }
+        {
+          "$ref": "#/$defs/stratagemNode"
+        },
+        {
+          "$ref": "#/$defs/strategyNode"
+        },
+        {
+          "$ref": "#/$defs/sequenceNode"
+        },
+        {
+          "$ref": "#/$defs/parallelNode"
+        }
       ]
     },
     "stratagemNode": {
       "type": "object",
       "properties": {
-        "type": { "const": "stratagem" },
-        "id": { "$ref": "#/$defs/stratagemId" }
+        "type": {
+          "const": "stratagem"
+        },
+        "id": {
+          "$ref": "#/$defs/stratagemId"
+        }
       },
-      "required": ["type", "id"],
+      "required": [
+        "type",
+        "id"
+      ],
       "additionalProperties": false
     },
     "strategyNode": {
       "description": "Готовая стратегия из общей базы, использованная как составной элемент",
       "type": "object",
       "properties": {
-        "type": { "const": "strategy" },
-        "id": { "$ref": "#/$defs/strategyId" }
+        "type": {
+          "const": "strategy"
+        },
+        "id": {
+          "$ref": "#/$defs/strategyId"
+        }
       },
-      "required": ["type", "id"],
+      "required": [
+        "type",
+        "id"
+      ],
       "additionalProperties": false
     },
     "sequenceNode": {
       "type": "object",
       "properties": {
-        "type": { "const": "sequence" },
+        "type": {
+          "const": "sequence"
+        },
         "items": {
           "type": "array",
           "minItems": 2,
-          "items": { "$ref": "#/$defs/construction" }
+          "items": {
+            "$ref": "#/$defs/construction"
+          }
         }
       },
-      "required": ["type", "items"],
+      "required": [
+        "type",
+        "items"
+      ],
       "additionalProperties": false
     },
     "parallelNode": {
       "type": "object",
       "properties": {
-        "type": { "const": "parallel" },
+        "type": {
+          "const": "parallel"
+        },
         "items": {
           "type": "array",
           "minItems": 2,
-          "items": { "$ref": "#/$defs/construction" }
+          "items": {
+            "$ref": "#/$defs/construction"
+          }
         }
       },
-      "required": ["type", "items"],
+      "required": [
+        "type",
+        "items"
+      ],
       "additionalProperties": false
     }
   }
