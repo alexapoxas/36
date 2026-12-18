@@ -1,6 +1,7 @@
 // Сохранение личной конструкции: название, описание, иконка из списка для пользовательских конструкций.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
+import QtQuick.Templates as T
 import P36
 
 Dialog {
@@ -8,7 +9,7 @@ Dialog {
     signal saveRequested(string name, string description, string iconId)
     property string iconId: ""
     property var icons: App.userIcons()
-    parent: Overlay.overlay
+    parent: T.Overlay.overlay
     anchors.centerIn: parent
     width: parent ? parent.width - 2 * Theme.pad : 300
     modal: true

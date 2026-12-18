@@ -1,6 +1,6 @@
 // Режим 1 — сетка карточек: рисунок, название, номер. Неизученные приглушены.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 Item {

@@ -1,6 +1,6 @@
 // Главное меню: Обучение, Практика, Игра. Закрытые разделы приглушены и показывают подсказку.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 ScreenPage {

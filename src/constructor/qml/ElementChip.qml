@@ -1,6 +1,6 @@
 // Элемент конструкции: стратагема или стратегия. Крестик удаляет (с подтверждением).
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 Rectangle {

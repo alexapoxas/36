@@ -1,6 +1,6 @@
 // «Настройки»: язык (в альфе только русский) и сброс прогресса.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 ScreenPage {

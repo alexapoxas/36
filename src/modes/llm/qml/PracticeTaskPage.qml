@@ -1,7 +1,7 @@
 // Режим 4 — «Решение задач»: ситуация, цель, подготовленный анализ; ответ — конструкция.
 // Одна попытка: после отправки конструкцию изменить нельзя. Альфа: проверка по эталону без LLM.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 ScreenPage {

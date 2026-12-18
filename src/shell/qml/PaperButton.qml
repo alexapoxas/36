@@ -1,6 +1,6 @@
 // Кнопка в стиле бумаги. muted — приглушена (раздел закрыт), но нажимается и показывает подсказку.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 Button {

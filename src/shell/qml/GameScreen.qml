@@ -1,6 +1,6 @@
 // Раздел «Игра»: режимы 5 и 6 — отдельно от режимов 1–4 (alpha-decisions, 2). Режим 6 — заглушка.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 ScreenPage {

@@ -1,7 +1,7 @@
 // Стартовый экран: заголовок, эмблема, иллюстрация, «Начать», «Информация», «Настройки», версия.
 // Бренд и эмблема — картинки автора (assets/brand/emblem.png, illustration.png); здесь только место под них.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 Page {

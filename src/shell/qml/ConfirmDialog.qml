@@ -1,12 +1,12 @@
 // Общий диалог «Да / Нет».
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 Dialog {
     id: dlg
-    property var onYes: null
-    function ask(text, callback) { message.text = text; onYes = callback; open() }
+    property var yesCallback: null
+    function ask(text, callback) { message.text = text; yesCallback = callback; open() }
     anchors.centerIn: parent
     width: parent.width - 4 * Theme.pad
     modal: true
@@ -15,7 +15,7 @@ Dialog {
     footer: Row {
         spacing: Theme.gap; padding: Theme.pad
         layoutDirection: Qt.RightToLeft
-        PaperButton { text: App.t("ui.common.yes"); primary: true; onClicked: { dlg.close(); if (dlg.onYes) dlg.onYes() } }
+        PaperButton { text: App.t("ui.common.yes"); primary: true; onClicked: { dlg.close(); if (dlg.yesCallback) dlg.yesCallback() } }
         PaperButton { text: App.t("ui.common.no"); onClicked: dlg.close() }
     }
 }

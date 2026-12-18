@@ -1,6 +1,6 @@
 // Текстовое поле с лимитами из конфига: предупреждение после warning символов, жёсткий предел — hardLimit.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 Column {

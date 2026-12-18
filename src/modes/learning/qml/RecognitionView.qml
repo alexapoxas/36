@@ -2,7 +2,7 @@
 // Первое нажатие — основная стратагема, следующие — дополнительные; повторное нажатие снимает выбор.
 // Разбор показывается сразу целиком. LLM не используется.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 Item {

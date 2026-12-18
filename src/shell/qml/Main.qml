@@ -1,6 +1,6 @@
 // Окно приложения: стек экранов, всплывающие подсказки, общий диалог подтверждения.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 ApplicationWindow {
@@ -27,7 +27,7 @@ ApplicationWindow {
         if (menu) stack.pop(menu); else open("Menu")
     }
     function showToast(text) { toast.show(text) }
-    function confirm(text, onYes) { confirmDialog.ask(text, onYes) }
+    function confirm(text, callback) { confirmDialog.ask(text, callback) }
 
     // Открыть найденную стратегию: впервые — сначала догадка игрока, потом карточка.
     function openFoundStrategy(found) {

@@ -1,6 +1,6 @@
 // Раздел «Обучение»: вкладки режимов 1–3.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 Page {

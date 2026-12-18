@@ -1,6 +1,6 @@
 // Вкладки. Закрытая вкладка приглушена; нажатие на неё показывает подсказку.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 Rectangle {

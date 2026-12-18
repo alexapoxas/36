@@ -1,7 +1,8 @@
 // Выбор элемента для конструктора: изученные стратагемы и открытые стратегии.
 // Недоступный элемент (например, повтор стратагемы) приглушён; нажатие объясняет причину.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
+import QtQuick.Templates as T
 import P36
 
 Popup {
@@ -24,7 +25,7 @@ Popup {
         else close()
     }
 
-    parent: Overlay.overlay
+    parent: T.Overlay.overlay
     x: 0; y: parent ? parent.height * 0.25 : 0
     width: parent ? parent.width : 300
     height: parent ? parent.height * 0.75 : 400

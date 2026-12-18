@@ -55,7 +55,7 @@ set_source_files_properties(src/shell/qml/Theme.qml PROPERTIES QT_QML_SINGLETON_
 
 qt_add_qml_module(appProject36
     URI P36
-    RESOURCE_PREFIX /
+    RESOURCE_PREFIX /qt/qml
     VERSION 1.0
     QML_FILES ${P36_QML_FILES}
 )
@@ -78,8 +78,15 @@ set_target_properties(appProject36 PROPERTIES
     OUTPUT_NAME "Project36"
     QT_ANDROID_MIN_SDK_VERSION 28                      # Android 9
     QT_ANDROID_PACKAGE_NAME "org.project36.app"
-    QT_ANDROID_VERSION_CODE 3
+    QT_ANDROID_VERSION_CODE 4
     QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
     QT_ANDROID_PACKAGE_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/android  # манифест: только вертикальная ориентация
     WIN32_EXECUTABLE TRUE
     MACOSX_BUNDLE TRUE)
+
+# Проверка сборки: интерфейс загружается из ресурсов без ошибок QML (неизвестные типы и т. п.).
+# Запуск из отдельной папки, чтобы QML не находился на диске рядом с программой, как на Android.
+if(P36_BUILD_TESTS AND NOT ANDROID)
+    add_test(NAME p36_qml_smoke COMMAND $<TARGET_FILE:appProject36> WORKING_DIRECTORY ${CMAKE_BINARY_DIR}/tests)
+    set_tests_properties(p36_qml_smoke PROPERTIES ENVIRONMENT "P36_SMOKE_TEST=1;QT_QPA_PLATFORM=offscreen")
+endif()

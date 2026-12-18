@@ -1,6 +1,6 @@
 // Раздел «Практика»: «Решение задач» (режим 4) и вторая кнопка-заглушка (Q-02).
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 ScreenPage {

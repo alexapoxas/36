@@ -1,7 +1,7 @@
 // Карточка стратегии: картинка, название, конструкция, описание, примеры.
 // Конструкцию можно изменить в конструкторе — получится личная конструкция; эта карточка не меняется.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 ScreenPage {

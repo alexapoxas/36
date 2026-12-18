@@ -2,7 +2,7 @@
 // 3.1.1: выбор двух и более изученных стратагем = параллельная связь (alpha-decisions, 5) и сверка с базой.
 // 3.1.2: открытые стратегии (список вначале пуст, без «?»), личные конструкции, новый конструктор.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import P36
 
 Item {
