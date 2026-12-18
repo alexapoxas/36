@@ -85,5 +85,17 @@
     "close_min_share": 0.4,
     "right_min_share": 0.7,
     "synonym_separator": "|"
+  },
+
+  "llm_check": {
+    "_status": "заготовка 0.0.35: ВЫКЛЮЧЕНО. Включать только после выбора модели (Q-08) и правил токенов (Q-04, Q-07). Лимиты временные (W-L1)",
+    "enabled": false,
+    "provider": "none",
+    "max_request_chars": 20000,
+    "max_user_field_chars": 3000,
+    "max_context_field_chars": 2000,
+    "max_response_chars": 6000,
+    "max_output_tokens": 900,
+    "timeout_ms": 60000
   }
 }
