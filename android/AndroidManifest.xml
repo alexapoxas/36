@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
-<!-- Проект 36: шаблон Qt 6.8 (qtbase/src/android/templates). Изменено: только вертикальная ориентация (screenOrientation="portrait"), имя пакета. При другой версии Qt сверить с её шаблоном. -->
+<!-- Проект 36: стандартный шаблон Qt 6.12 (qtbase/src/android/templates/AndroidManifest.xml) без изменений, кроме одного: screenOrientation="portrait" (только вертикальная ориентация). Имя пакета задаётся в src/app/app.cmake (QT_ANDROID_PACKAGE_NAME). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.project36.app"
+    package="org.qtproject.example"
     android:installLocation="auto"
     android:versionCode="-- %%INSERT_VERSION_CODE%% --"
     android:versionName="-- %%INSERT_VERSION_NAME%% --">
@@ -16,27 +16,25 @@
         android:name="org.qtproject.qt.android.bindings.QtApplication"
         android:hardwareAccelerated="true"
         android:label="-- %%INSERT_APP_NAME%% --"
-        android:requestLegacyExternalStorage="true"
-        android:allowBackup="true"
-        android:fullBackupOnly="false">
+        android:icon="-- %%INSERT_APP_ICON%% --"
+        android:enableOnBackInvokedCallback="true">
         <activity
             android:name="org.qtproject.qt.android.bindings.QtActivity"
             android:configChanges="orientation|uiMode|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|fontScale|keyboard|keyboardHidden|navigation|mcc|mnc|density"
             android:label="-- %%INSERT_APP_NAME%% --"
             android:launchMode="singleTop"
             android:screenOrientation="portrait"
-            android:theme="@style/NormalTheme"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-          <meta-data
+            <meta-data
                 android:name="android.app.lib_name"
                 android:value="-- %%INSERT_APP_LIB_NAME%% --" />
 
-          <meta-data
+            <meta-data
                 android:name="android.app.arguments"
                 android:value="-- %%INSERT_APP_ARGUMENTS%% --" />
         </activity>

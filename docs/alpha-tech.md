@@ -6,7 +6,7 @@
 
 - Qt 6 (проверено на 6.4; рассчитано на 6.5+), модули Core, Gui, Qml, Quick, QuickControls2, Svg. CMake 3.21+, C++17.
 - Открыть `CMakeLists.txt` в Qt Creator и собрать. Опции: `P36_BUILD_APP` (приложение), `P36_BUILD_TESTS` (тесты логики без Qt).
-- Android: минимальный API 28 (Android 9) задан в `src/app/app.cmake`. Только вертикальная ориентация — `android/AndroidManifest.xml` (шаблон Qt 6.8 с `screenOrientation="portrait"`; при другой версии Qt сверить с её шаблоном). Подпись APK/AAB — в проекте автора.
+- Android: минимальный API 28 (Android 9) задан в `src/app/app.cmake`. Только вертикальная ориентация — `android/AndroidManifest.xml` (стандартный шаблон Qt 6.12 с `screenOrientation="portrait"`, без своих тем и стилей; имя пакета — `QT_ANDROID_PACKAGE_NAME` в `src/app/app.cmake`). Подпись APK/AAB — в проекте автора.
 - Если Qt Creator ругается на старую конфигурацию: удалить папку `build` (Build → Clear CMake Configuration) и открыть проект заново.
 
 ## Структура

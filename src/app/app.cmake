@@ -77,6 +77,8 @@ target_compile_definitions(appProject36 PRIVATE P36_VERSION="${PROJECT_VERSION}"
 set_target_properties(appProject36 PROPERTIES
     OUTPUT_NAME "Project36"
     QT_ANDROID_MIN_SDK_VERSION 28                      # Android 9
+    QT_ANDROID_PACKAGE_NAME "org.project36.app"
+    QT_ANDROID_VERSION_CODE 3
     QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
     QT_ANDROID_PACKAGE_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/android  # манифест: только вертикальная ориентация
     WIN32_EXECUTABLE TRUE
