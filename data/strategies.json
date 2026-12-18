@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "str_1_2",
+    "name_key": "strategy.str_1_2.name",
+    "description_key": "strategy.str_1_2.description",
+    "construction": {
+      "type": "sequence",
+      "items": [
+        {
+          "type": "stratagem",
+          "id": 1
+        },
+        {
+          "type": "stratagem",
+          "id": 2
+        }
+      ]
+    },
+    "example_situation_ids": [],
+    "verified": false
+  }
+]
