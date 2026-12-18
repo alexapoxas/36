@@ -1,1 +1,59 @@
-[]
+[
+  {
+    "id": "sit_alpha_election",
+    "title_key": "situation.alpha_election.title",
+    "text_key": "situation.alpha_election.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 1,
+      "additional": [],
+      "explanation_key": "situation.alpha_election.explanation",
+      "confusable": []
+    },
+    "illustrates_stratagem_ids": [
+      1
+    ],
+    "illustrates_strategy_ids": [],
+    "verified": false
+  },
+  {
+    "id": "sit_alpha_burger_king",
+    "title_key": "situation.alpha_burger_king.title",
+    "text_key": "situation.alpha_burger_king.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 2,
+      "additional": [],
+      "explanation_key": "situation.alpha_burger_king.explanation",
+      "confusable": []
+    },
+    "illustrates_stratagem_ids": [
+      2
+    ],
+    "illustrates_strategy_ids": [],
+    "verified": false
+  },
+  {
+    "id": "sit_alpha_droppers",
+    "title_key": "situation.alpha_droppers.title",
+    "text_key": "situation.alpha_droppers.text",
+    "modes": [
+      "2"
+    ],
+    "recognition": {
+      "primary": 3,
+      "additional": [],
+      "explanation_key": "situation.alpha_droppers.explanation",
+      "confusable": []
+    },
+    "illustrates_stratagem_ids": [
+      3
+    ],
+    "illustrates_strategy_ids": [],
+    "verified": false
+  }
+]
