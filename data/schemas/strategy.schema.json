@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "strategy.schema.json",
+  "title": "База №3 - стратегии",
+  "description": "Файл data/strategies.json: описанные стратегии. База пополняется вручную, все возможные комбинации автоматически не генерируются. Личные конструкции пользователя (4.3) хранятся отдельно и сюда не попадают.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "$ref": "common.schema.json#/$defs/strategyId" },
+      "name_key": { "$ref": "common.schema.json#/$defs/langKey" },
+      "description_key": { "$ref": "common.schema.json#/$defs/langKey" },
+      "construction": { "$ref": "common.schema.json#/$defs/construction" },
+      "example_situation_ids": {
+        "type": "array",
+        "items": { "$ref": "common.schema.json#/$defs/situationId" }
+      },
+      "verified": { "type": "boolean" }
+    },
+    "required": [
+      "id", "name_key", "description_key", "construction",
+      "example_situation_ids", "verified"
+    ],
+    "additionalProperties": false
+  }
+}

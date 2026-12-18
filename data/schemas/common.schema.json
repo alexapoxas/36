@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Общие определения",
+  "description": "Общие типы для баз 1-3. Любой текст для пользователя задаётся ключом langKey, а не строкой.",
+  "$defs": {
+    "langKey": {
+      "description": "Ключ строки в lang/*.json, например stratagem.36.name",
+      "type": "string",
+      "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"
+    },
+    "stratagemId": {
+      "description": "Номер стратагемы от 1 до 36",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 36
+    },
+    "situationId": {
+      "type": "string",
+      "pattern": "^sit_[a-z0-9_]+$"
+    },
+    "strategyId": {
+      "type": "string",
+      "pattern": "^str_[a-z0-9_]+$"
+    },
+    "construction": {
+      "description": "Конструкция: дерево из стратагем, стратегий и блоков. sequence - последовательное применение, parallel - параллельное. Параллельный блок перемещается и хранится как единое целое.",
+      "oneOf": [
+        { "$ref": "#/$defs/stratagemNode" },
+        { "$ref": "#/$defs/strategyNode" },
+        { "$ref": "#/$defs/sequenceNode" },
+        { "$ref": "#/$defs/parallelNode" }
+      ]
+    },
+    "stratagemNode": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "stratagem" },
+        "id": { "$ref": "#/$defs/stratagemId" }
+      },
+      "required": ["type", "id"],
+      "additionalProperties": false
+    },
+    "strategyNode": {
+      "description": "Готовая стратегия из общей базы, использованная как составной элемент",
+      "type": "object",
+      "properties": {
+        "type": { "const": "strategy" },
+        "id": { "$ref": "#/$defs/strategyId" }
+      },
+      "required": ["type", "id"],
+      "additionalProperties": false
+    },
+    "sequenceNode": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "sequence" },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/construction" }
+        }
+      },
+      "required": ["type", "items"],
+      "additionalProperties": false
+    },
+    "parallelNode": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "parallel" },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/construction" }
+        }
+      },
+      "required": ["type", "items"],
+      "additionalProperties": false
+    }
+  }
+}

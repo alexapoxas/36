@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "situation.schema.json",
+  "title": "База №2 - ситуации",
+  "description": "Файл data/situations.json: массив записей. Поле modes говорит, в каких режимах ситуация используется; для каждого режима обязательны свои данные.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "$ref": "common.schema.json#/$defs/situationId" },
+      "title_key": { "$ref": "common.schema.json#/$defs/langKey" },
+      "text_key": { "$ref": "common.schema.json#/$defs/langKey" },
+      "modes": {
+        "description": "Режимы, где ситуация используется: 2 - распознавание, 3.2 - задачи, 4 - практика, 5 - аналитик",
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": { "enum": ["2", "3.2", "4", "5"] }
+      },
+      "briefing": {
+        "description": "Вводные данные для режима 5. Каждый пункт необязателен.",
+        "type": "object",
+        "properties": {
+          "role_key": { "$ref": "common.schema.json#/$defs/langKey" },
+          "participants_key": { "$ref": "common.schema.json#/$defs/langKey" },
+          "objects_key": { "$ref": "common.schema.json#/$defs/langKey" },
+          "resources_key": { "$ref": "common.schema.json#/$defs/langKey" },
+          "circumstances_key": { "$ref": "common.schema.json#/$defs/langKey" },
+          "constraints_key": { "$ref": "common.schema.json#/$defs/langKey" }
+        },
+        "additionalProperties": false
+      },
+      "goal_key": {
+        "description": "Цель от приложения (режим 4)",
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "prepared_analysis_key": {
+        "description": "Подготовленный анализ ситуации (режимы 4 и 5). Не генерируется с нуля.",
+        "$ref": "common.schema.json#/$defs/langKey"
+      },
+      "recognition": {
+        "description": "Данные для режима 2. LLM в этом режиме не используется.",
+        "type": "object",
+        "properties": {
+          "primary": { "$ref": "common.schema.json#/$defs/stratagemId" },
+          "additional": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "common.schema.json#/$defs/stratagemId" }
+          },
+          "explanation_key": { "$ref": "common.schema.json#/$defs/langKey" },
+          "confusable": {
+            "description": "Близкие и часто путаемые стратагемы с объяснением отличия",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "stratagem_id": { "$ref": "common.schema.json#/$defs/stratagemId" },
+                "explanation_key": { "$ref": "common.schema.json#/$defs/langKey" }
+              },
+              "required": ["stratagem_id", "explanation_key"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["primary", "additional", "explanation_key", "confusable"],
+        "additionalProperties": false
+      },
+      "task_3_2": {
+        "description": "Задача для режима 3.2. В версии 1.0.0 один подготовленный вариант решения.",
+        "type": "object",
+        "properties": {
+          "task_key": { "$ref": "common.schema.json#/$defs/langKey" },
+          "reference_solution": { "$ref": "common.schema.json#/$defs/construction" },
+          "correct_explanation_key": { "$ref": "common.schema.json#/$defs/langKey" },
+          "incorrect_breakdown_key": { "$ref": "common.schema.json#/$defs/langKey" }
+        },
+        "required": [
+          "task_key", "reference_solution",
+          "correct_explanation_key", "incorrect_breakdown_key"
+        ],
+        "additionalProperties": false
+      },
+      "illustrates_stratagem_ids": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": { "$ref": "common.schema.json#/$defs/stratagemId" }
+      },
+      "illustrates_strategy_ids": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": { "$ref": "common.schema.json#/$defs/strategyId" }
+      },
+      "verified": { "type": "boolean" }
+    },
+    "required": [
+      "id", "title_key", "text_key", "modes",
+      "illustrates_stratagem_ids", "illustrates_strategy_ids", "verified"
+    ],
+    "allOf": [
+      {
+        "if": { "properties": { "modes": { "contains": { "const": "2" } } } },
+        "then": { "required": ["recognition"] }
+      },
+      {
+        "if": { "properties": { "modes": { "contains": { "const": "3.2" } } } },
+        "then": { "required": ["task_3_2"] }
+      },
+      {
+        "if": { "properties": { "modes": { "contains": { "const": "4" } } } },
+        "then": { "required": ["goal_key", "prepared_analysis_key"] }
+      },
+      {
+        "if": { "properties": { "modes": { "contains": { "const": "5" } } } },
+        "then": { "required": ["briefing", "prepared_analysis_key"] }
+      }
+    ],
+    "additionalProperties": false
+  }
+}

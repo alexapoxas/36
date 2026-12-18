@@ -1,0 +1,46 @@
+{
+  "ui.start.title": "Проект 36",
+  "ui.start.begin": "Начать",
+  "ui.start.info": "Информация",
+  "ui.start.settings": "Настройки",
+
+  "ui.menu.learning": "Обучение",
+  "ui.menu.practice": "Практика",
+  "ui.menu.game": "Игра",
+  "ui.menu.locked": "Откроется после начального обучения",
+
+  "ui.learning.tab.study": "Изучение стратагем",
+  "ui.learning.tab.recognition": "Распознавание стратагем",
+  "ui.learning.tab.strategies": "Стратегии",
+
+  "ui.card.mark_studied": "Изучено",
+  "ui.card.number": "Номер",
+  "ui.card.essence": "Суть",
+  "ui.card.mechanism": "Механизм",
+  "ui.card.differences": "Отличия от близких стратагем",
+  "ui.card.examples": "Примеры применения",
+
+  "ui.mode3.stratagems": "Стратагемы",
+  "ui.mode3.strategies": "Стратегии",
+  "ui.mode3.switch_direction": "Исследование / Задачи",
+
+  "ui.practice.solve_tasks": "Решение задач",
+  "ui.practice.second_button": "Находится в разработке",
+  "ui.common.in_development": "Находится в разработке",
+
+  "ui.result.correct": "Правильно",
+  "ui.result.partial": "Частично правильно",
+  "ui.result.incorrect": "Неправильно",
+
+  "stratagem.36.name": "TODO",
+  "stratagem.36.essence": "TODO",
+  "stratagem.36.mechanism": "TODO",
+
+  "stratagem.35.name": "TODO",
+  "stratagem.35.essence": "TODO",
+  "stratagem.35.mechanism": "TODO",
+
+  "stratagem.34.name": "TODO",
+  "stratagem.34.essence": "TODO",
+  "stratagem.34.mechanism": "TODO"
+}

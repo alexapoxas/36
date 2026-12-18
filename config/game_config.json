@@ -1,0 +1,66 @@
+{
+  "_note": "Все значения помечены статусом. Значения со статусом open - временные, решение не принято (см. docs/decisions.md). Менять только здесь, не в коде.",
+
+  "default_language": "ru_ru",
+
+  "unlock": {
+    "_status": "open (Q-01)",
+    "min_studied_stratagems": 2,
+    "require_first_strategy_found_in_3_1": true
+  },
+
+  "study_order": {
+    "_status": "approved (spec 3.2, 7.6)",
+    "recommended_direction": "descending",
+    "first_stratagem": 36
+  },
+
+  "text_limits": {
+    "_status": "approved (spec 5.1)",
+    "mode4_warning_chars": 10000,
+    "mode4_hard_limit_chars": 25000
+  },
+
+  "token_costs": {
+    "_status": "open (Q-04, Q-07); in 1.0.0 every undefined cost is 0",
+    "default": 0,
+    "mode4_feedback": 0,
+    "mode5_check": 0,
+    "mode5_prepared_analysis": 0
+  },
+
+  "scoring": {
+    "_status": "open (Q-05)",
+    "scale_min": 1,
+    "scale_max": 100,
+    "mode4_weights": {
+      "opportunity_search": 1,
+      "choice_justification": 1,
+      "construction_logic": 1
+    },
+    "mode5_weights": {
+      "analysis_quality": 1,
+      "opportunity_search": 1,
+      "choice_justification": 1,
+      "construction_logic": 1,
+      "plan_quality": 1
+    },
+    "plan_matches_strategy_affects_total": false
+  },
+
+  "task_selection": {
+    "_status": "open (Q-06)",
+    "mode3_2_order": "random",
+    "mode3_2_allow_repeats": true
+  },
+
+  "version_1_0_0_limits": {
+    "_status": "approved (spec 4.3.4, 5.1, 10)",
+    "mode3_2_partially_correct": false,
+    "mode4_hints_before_submit": false,
+    "mode4_attempts_per_task": 1,
+    "mode6": "stub",
+    "google_auth": false,
+    "sync": false
+  }
+}

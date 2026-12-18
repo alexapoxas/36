@@ -1,0 +1,35 @@
+[
+  {
+    "id": 36,
+    "hanzi": "走为上",
+    "pinyin": "zǒu wéi shàng",
+    "name_key": "stratagem.36.name",
+    "essence_key": "stratagem.36.essence",
+    "mechanism_key": "stratagem.36.mechanism",
+    "differences": [],
+    "example_situation_ids": [],
+    "verified": false
+  },
+  {
+    "id": 35,
+    "hanzi": "连环计",
+    "pinyin": "lián huán jì",
+    "name_key": "stratagem.35.name",
+    "essence_key": "stratagem.35.essence",
+    "mechanism_key": "stratagem.35.mechanism",
+    "differences": [],
+    "example_situation_ids": [],
+    "verified": false
+  },
+  {
+    "id": 34,
+    "hanzi": "苦肉计",
+    "pinyin": "kǔ ròu jì",
+    "name_key": "stratagem.34.name",
+    "essence_key": "stratagem.34.essence",
+    "mechanism_key": "stratagem.34.mechanism",
+    "differences": [],
+    "example_situation_ids": [],
+    "verified": false
+  }
+]
