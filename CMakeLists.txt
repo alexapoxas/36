@@ -1,4 +1,4 @@
-# Проект 36 — альфа 0.0.1. Qt 6 + QML, Android 9+ (API 28), только вертикальная ориентация.
+# Проект 36 — альфа 0.0.2. Qt 6 + QML, Android 9+ (API 28), только вертикальная ориентация.
 #
 # Логика (ядро, конструктор, проверки режимов) — чистый C++17 в библиотеке p36_logic, без Qt.
 # Приложение Qt/QML — src/app. Базы, lang и конфиг встраиваются в приложение как ресурсы Qt.
@@ -6,7 +6,7 @@
 
 cmake_minimum_required(VERSION 3.21)
 
-project(Project36 VERSION 0.0.1 LANGUAGES CXX)
+project(Project36 VERSION 0.0.2 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
