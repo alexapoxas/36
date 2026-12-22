@@ -3,7 +3,7 @@
 // Маленькая модель плохо ставит оценку «одним махом», поэтому проверка разложена:
 //  1) стратагемы и порядок сверяет с эталоном программа (practice_verdict), модель тут не нужна;
 //  2) план: по каждой выбранной стратагеме модель отвечает на вопрос «есть ли такое действие в плане?»,
-//     и отдельно — «ведёт ли план к цели?». Ответ — уверенность, пороги в config/ai_config.json;
+//     и отдельно — «ведёт ли план к цели?». Ответ — уверенность, пороги в config/bot_config.json;
 //  3) вывод («верно», «частично», «неверно») собирает программа из этих ответов;
 //  4) объяснение тоже собирает программа — из ответов модели и проверенных текстов базы. Свободный текст
 //     моделей такого размера проверялся и отклонён: они придумывали причины (docs/model-report.md).
@@ -25,7 +25,7 @@ namespace p36::ai {
 
 enum class Level { No, Partly, Yes };
 
-struct MentorConfig { // config/ai_config.json, раздел mentor
+struct MentorConfig { // config/bot_config.json, раздел mentor
     double plan_step_min = 0, plan_goal_min = 0;                  // пороги уверенности ln(да/нет)
     double plan_goal_min_free = 0;                                 // то же без эталона (режим 6)
     double analysis_yes = 0, analysis_no = 0;
@@ -37,7 +37,7 @@ struct MentorConfig { // config/ai_config.json, раздел mentor
 MentorConfig parseMentorConfig(const nlohmann::json& aiConfig, const nlohmann::json& gameConfig);
 EngineConfig parseEngineConfig(const nlohmann::json& aiConfig);
 
-// Тексты запросов к модели — prompts/local_mentor.json: ключ → текст с {полями}.
+// Тексты запросов к модели — prompts/bot_questions.json: ключ → текст с {полями}.
 using Prompts = std::map<std::string, std::string>;
 std::optional<Prompts> parsePrompts(const std::string& json);
 
@@ -47,7 +47,7 @@ struct CheckInput {
     std::string user_solution, user_analysis, user_plan;
 };
 
-// Запрос основного приложения (prompts/mode4_feedback.json, mode5_check.json этой папки): поля с метками <<<имя>>>.
+// Запрос основного приложения (prompts/bot_mode4.json, mode5_check.json этой папки): поля с метками <<<имя>>>.
 std::optional<CheckInput> parseFields(const std::string& userMessage);
 
 // Обратное к modes::llm::describeConstruction: «(1 «…» → 2 «…»)». nullopt — запись не разобрана.

@@ -19,11 +19,11 @@ namespace {
 template <class T>
 T need(const json& j, const char* section, const char* key) {
     const auto s = j.find(section);
-    if (s == j.end() || !s->contains(key)) throw core::ConfigError(std::string("ai_config.json: ") + section + "." + key);
+    if (s == j.end() || !s->contains(key)) throw core::ConfigError(std::string("bot_config.json: ") + section + "." + key);
     try {
         return s->at(key).get<T>();
     } catch (const std::exception&) {
-        throw core::ConfigError(std::string("ai_config.json: ") + section + "." + key);
+        throw core::ConfigError(std::string("bot_config.json: ") + section + "." + key);
     }
 }
 

@@ -1,5 +1,5 @@
 {
-  "_note": "Настройки локального ИИ-наставника 0.2.0. Раздел game_config накладывается при сборке на ../config/game_config.json, остальное читает src/mentor.cpp.",
+  "_note": "Настройки бота (0.2.0): модель, пороги, критерии. Читают ai/src/mentor.cpp, src/app/localai.cpp и src/app/appcontroller.cpp.",
   "engine": {
     "_status": "threads = 0: по числу быстрых ядер, не больше max_threads. repack_min_ram_mb: с какого объёма памяти телефона держать ускоряющую копию модели (плюс около 1,3 ГБ)",
     "context_tokens": 4096,
@@ -26,30 +26,20 @@
     "plan_goal_min": 0.0,
     "plan_goal_min_free": -0.6
   },
-  "game_config": {
-    "_status": "Накладывается на ../config/game_config.json. Критерии — только те, что проверяет локальная модель; поля игрока короче, чтобы проверка шла быстрее",
-    "scoring": {
-      "mode4_weights": {
-        "construction_logic": 1
-      },
-      "mode5_weights": {
-        "analysis_quality": 1,
-        "construction_logic": 1,
-        "plan_quality": 1
-      }
+  "scoring": {
+    "_status": "Критерии, которые умеет проверять локальная модель; у сетевых поставщиков — раздел scoring в game_config.json",
+    "mode4_weights": {
+      "construction_logic": 1
     },
-    "llm_check": {
-      "provider": "custom",
-      "max_user_field_chars": 1500,
-      "recommended_user_field_chars": 800,
-      "providers": {
-        "custom": {
-          "api": "openai",
-          "url": "local://mentor",
-          "model": "local",
-          "max_tokens_field": "max_tokens"
-        }
-      }
+    "mode5_weights": {
+      "analysis_quality": 1,
+      "construction_logic": 1,
+      "plan_quality": 1
     }
+  },
+  "limits": {
+    "_status": "Поля игрока короче, чем у сетевых поставщиков: проверка идёт на телефоне",
+    "max_user_field_chars": 1500,
+    "recommended_user_field_chars": 800
   }
 }

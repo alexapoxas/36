@@ -16,7 +16,6 @@
 
 using namespace p36;
 
-LocalAi* LocalAi::self_ = nullptr;
 
 namespace {
 
@@ -31,7 +30,6 @@ QString q(const std::string& s) { return QString::fromStdString(s); }
 } // namespace
 
 LocalAi::LocalAi(QObject* parent) : QObject(parent) {
-    self_ = this;
     lang_.loadLanguage("ru_ru", resource(QStringLiteral(":/lang/ru_ru.json")), log_);
     lang_.setLanguage("ru_ru");
     repo_.load(resource(QStringLiteral(":/data/stratagems.json")), resource(QStringLiteral(":/data/situations.json")),
@@ -39,12 +37,13 @@ LocalAi::LocalAi(QObject* parent) : QObject(parent) {
     try {
         const std::string gameText = resource(QStringLiteral(":/config/game_config.json"));
         const auto game = nlohmann::json::parse(gameText);
-        const auto ai = nlohmann::json::parse(resource(QStringLiteral(":/config/ai_config.json")));
-        const auto prompts = ai::parsePrompts(resource(QStringLiteral(":/prompts/local_mentor.json")));
-        if (!prompts) throw core::ConfigError("prompts/local_mentor.json");
+        const auto ai = nlohmann::json::parse(resource(QStringLiteral(":/config/bot_config.json")));
+        const auto prompts = ai::parsePrompts(resource(QStringLiteral(":/prompts/bot_questions.json")));
+        if (!prompts) throw core::ConfigError("prompts/bot_questions.json");
         mentor_ = std::make_unique<ai::Mentor>(ai::parseMentorConfig(ai, game), *prompts, repo_,
                                                constructor::MatchPolicy::fromConfig(core::parseConfig(gameText)),
                                                [this](const std::string& key) { return lang_.tr(key); });
+        maxUserChars_ = ai.at("limits").at("max_user_field_chars").get<int>();
         engine_ = std::make_unique<ai::LlamaEngine>(ai::parseEngineConfig(ai));
     } catch (const std::exception& e) {
         startupError_ = QString::fromUtf8(e.what());
@@ -56,7 +55,6 @@ LocalAi::~LocalAi() {
     quitting_ = true;
     cancel();
     if (worker_.joinable()) worker_.join();
-    self_ = nullptr;
 }
 
 QString LocalAi::tr36(const char* key) const { return q(lang_.tr(key)); }

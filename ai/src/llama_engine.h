@@ -16,7 +16,7 @@ struct llama_context;
 
 namespace p36::ai {
 
-struct EngineConfig {   // config/ai_config.json, раздел engine
+struct EngineConfig {   // config/bot_config.json, раздел engine
     int context_tokens = 0;
     int batch_tokens = 0;
     int threads = 0;    // 0 — по числу быстрых ядер, но не больше max_threads

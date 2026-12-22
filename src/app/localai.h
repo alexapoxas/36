@@ -1,5 +1,5 @@
-// Локальный ИИ в приложении: где лежит модель, загрузка, очередь проверок в отдельном потоке.
-// В QML доступен как LocalAi. Основное приложение обращается к нему через LlmClient (src/llmclient.cpp).
+// Бот — локальный ИИ в приложении (0.2.0): где лежит модель, загрузка, очередь проверок в отдельном потоке.
+// В QML доступен как Bot; в режимах 4 и 5 к нему обращается AppController.
 #pragma once
 
 #include <QObject>
@@ -20,14 +20,15 @@ class LocalAi : public QObject {
     Q_PROPERTY(bool busy READ busy NOTIFY statusChanged)
     Q_PROPERTY(double progress READ progress NOTIFY statusChanged)  // 0..1 текущего этапа
     Q_PROPERTY(QString statusText READ statusText NOTIFY statusChanged)
+    Q_PROPERTY(int maxUserChars READ maxUserChars CONSTANT)         // сколько знаков поля игрока уходит в проверку
     Q_PROPERTY(QString lastStats READ lastStats NOTIFY statusChanged)
 
 public:
     explicit LocalAi(QObject* parent = nullptr);
     ~LocalAi() override;
-    static LocalAi* instance() { return self_; }
 
     bool available() const { return available_; }
+    int maxUserChars() const { return maxUserChars_; }
     bool busy() const { return busy_; }
     double progress() const { return progress_; }
     QString statusText() const;
@@ -64,9 +65,9 @@ private:
     QString tr36(const char* key) const;
     void saveFree(const p36::ai::CheckInput& in, const p36::ai::CheckResult& r) const;
 
-    static LocalAi* self_;
     bool available_ = false, busy_ = false;
     Stage stage_ = Stage::Idle;
+    int maxUserChars_ = 0;
     double progress_ = 0;
     qint64 lastEmitMs_ = 0;
     QString lastStats_, startupError_;

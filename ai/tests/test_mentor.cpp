@@ -22,25 +22,24 @@ std::string slurp(const std::string& p) {
     s << f.rdbuf();
     return s.str();
 }
-const std::string kMain = P36_MAIN_DIR, kAi = P36_AI_DIR;
+const std::string kMain = P36_MAIN_DIR;
 
 struct World {
     core::Log log;
     core::ContentRepository repo;
     core::Localizer lang;
-    json ai = json::parse(slurp(kAi + "/config/ai_config.json"));
+    json ai = json::parse(slurp(kMain + "/config/bot_config.json"));
     json game = json::parse(slurp(kMain + "/config/game_config.json"));
     std::unique_ptr<ai::Mentor> mentor;
     World() {
         repo.load(slurp(kMain + "/data/stratagems.json"), slurp(kMain + "/data/situations.json"),
                   slurp(kMain + "/data/strategies.json"), log);
         auto words = json::parse(slurp(kMain + "/lang/ru_ru.json"));
-        words.update(json::parse(slurp(kAi + "/lang/ai_ru_ru.json")));
         lang.loadLanguage("ru_ru", words.dump(), log);
         lang.setLanguage("ru_ru");
-        for (const auto& key : {"mode4_weights", "mode5_weights"}) game["scoring"][key] = ai["game_config"]["scoring"][key];
-        game["llm_check"].update(ai["game_config"]["llm_check"], true);
-        mentor = std::make_unique<ai::Mentor>(ai::parseMentorConfig(ai, game), *ai::parsePrompts(slurp(kAi + "/prompts/local_mentor.json")),
+        for (const auto& key : {"mode4_weights", "mode5_weights"}) game["scoring"][key] = ai["scoring"][key];
+        for (const auto& key : {"max_user_field_chars", "recommended_user_field_chars"}) game["llm_check"][key] = ai["limits"][key];
+        mentor = std::make_unique<ai::Mentor>(ai::parseMentorConfig(ai, game), *ai::parsePrompts(slurp(kMain + "/prompts/bot_questions.json")),
                                               repo, constructor::MatchPolicy{}, [this](const std::string& k) { return lang.tr(k); });
     }
 };
@@ -81,7 +80,7 @@ TEST_CASE("запрос основного приложения доходит �
     const auto scoring = core::parseConfig(w.game.dump()).scoring;
     auto userText = [](const modes::llm::BuiltRequest& r) { return json::parse(r.request.payload_json).at("user").get<std::string>(); };
 
-    const auto p4 = modes::llm::parsePrompt(slurp(kAi + "/prompts/mode4_feedback.json"));
+    const auto p4 = modes::llm::parsePrompt(slurp(kMain + "/prompts/bot_mode4.json"));
     REQUIRE(p4);
     modes::llm::Mode4Input in4{"Ситуация", "Цель", "Анализ", "(1 → 2)", "Почему", "(2 → 1)", std::string("Мой план\nв две строки")};
     const auto b4 = modes::llm::buildMode4Request(cfg, *p4, in4, scoring);
@@ -94,7 +93,7 @@ TEST_CASE("запрос основного приложения доходит �
     CHECK(f4->user_solution == "(2 → 1)");
     CHECK(f4->user_plan == "Мой план\nв две строки");
 
-    const auto p5 = modes::llm::parsePrompt(slurp(kAi + "/prompts/mode5_check.json"));
+    const auto p5 = modes::llm::parsePrompt(slurp(kMain + "/prompts/bot_mode5.json"));
     REQUIRE(p5);
     modes::llm::Mode5Input in5{"Ситуация", "Цель", "Роль", "Анализ", "Мой анализ", "(1 ‖ 2)", "Мой план"};
     const auto b5 = modes::llm::buildMode5Request(cfg, *p5, in5, scoring);
@@ -161,7 +160,7 @@ TEST_CASE("выбор без плана сверяется с эталоном �
 
 TEST_CASE("все тексты, ключи которых есть в коде наставника, есть в языковом файле") {
     auto& w = world();
-    const std::string code = slurp(kAi + "/src/mentor.cpp");
+    const std::string code = slurp(kMain + "/ai/src/mentor.cpp");
     int n = 0;
     for (const char* prefix : {"\"level.", "\"choice.", "\"plan.", "\"analysis.", "\"advice."})
         for (size_t at = code.find(prefix); at != std::string::npos; at = code.find(prefix, at + 1)) {

@@ -1,14 +1,14 @@
 # Проверка наставника и подбор порогов
 
-Модель не пишет текст. Она отвечает «да» или «нет» на короткие вопросы из `prompts/local_mentor.json`, а программа берёт уверенность: `ln(вероятность «да» / вероятность «нет»)`. Пороги этой уверенности лежат в `config/ai_config.json`, раздел `mentor`.
+Модель не пишет текст. Она отвечает «да» или «нет» на короткие вопросы из `prompts/bot_questions.json`, а программа берёт уверенность: `ln(вероятность «да» / вероятность «нет»)`. Пороги этой уверенности лежат в `config/bot_config.json`, раздел `mentor`.
 
 Пороги годятся только для той модели и тех вопросов, на которых подобраны. После замены модели, вопросов `ask_*` или размера сжатия их нужно подобрать заново.
 
 ```
-cmake -S ai -B build-ai -DP36AI_BUILD_APP=OFF -DP36AI_BUILD_TESTS=ON
+cmake -S . -B build-ai -DP36_BUILD_APP=OFF
 cmake --build build-ai --target mentor_eval
-build-ai/mentor_eval ai/models/mentor.gguf ai/tools/cases/tune.json > tune.jsonl
-build-ai/mentor_eval ai/models/mentor.gguf ai/tools/cases/check.json > check.jsonl
+build-ai/ai/mentor_eval ai/models/mentor.gguf ai/tools/cases/tune.json > tune.jsonl
+build-ai/ai/mentor_eval ai/models/mentor.gguf ai/tools/cases/check.json > check.jsonl
 ```
 
 Одна строка ответа — один случай: `steps` (номер стратагемы и уверенность), `goal_v` (цель), `analysis_v` (анализ), `ms`, `tokens`.

@@ -1,31 +1,6 @@
-# Проект 36 с локальным ИИ-наставником, версия 0.2.0. Отдельный проект Qt: открывать этот файл.
-#
-# Исходники, базы и тексты основного приложения берутся из папки выше (P36_MAIN_DIR) и не меняются.
-# Здесь добавлено: llama.cpp, модель внутри приложения, наставник для режимов 4–6, экран режима 6.
-# Интернет приложению не нужен.
-cmake_minimum_required(VERSION 3.21)
-project(Project36AI VERSION 0.2.0 LANGUAGES C CXX)
-
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
-    set(CMAKE_BUILD_TYPE Release)
-endif()
-
-set(P36_MAIN_DIR "${CMAKE_CURRENT_SOURCE_DIR}/.." CACHE PATH "Папка основного приложения")
-get_filename_component(P36_MAIN_DIR "${P36_MAIN_DIR}" ABSOLUTE)
-if(NOT EXISTS "${P36_MAIN_DIR}/src/app/appcontroller.cpp")
-    message(FATAL_ERROR "Не найдено основное приложение в ${P36_MAIN_DIR}. Папка ai должна лежать в корне проекта 36 (версия 0.1.11).")
-endif()
-
-option(P36AI_BUILD_APP "Собирать приложение Qt/QML" ON)
-option(P36AI_BUILD_TESTS "Собирать тесты и tools/mentor_eval" ON)
-option(P36AI_DOWNLOAD_MODEL "Скачать модель при настройке проекта, если её нет" ON)
-
-# ---- Логика основного приложения (библиотеки p36_logic и p36_llm) ----
-set(P36_BUILD_APP OFF CACHE BOOL "" FORCE)
-set(P36_BUILD_TESTS OFF CACHE BOOL "" FORCE)
-add_subdirectory("${P36_MAIN_DIR}" main EXCLUDE_FROM_ALL)
+# Бот: локальный ИИ без интернета (0.2.0). Подключается из корневого CMakeLists.txt.
+# Здесь движок llama.cpp, модель и наставник; экраны, тексты и настройки — в src/, lang/, config/ и prompts/.
+include(model.cmake)
 
 # ---- llama.cpp ----
 set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
@@ -62,14 +37,9 @@ target_include_directories(p36_mentor PUBLIC src)
 target_link_libraries(p36_mentor PUBLIC p36_logic p36_llm llama)
 set_target_properties(p36_mentor PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-if(P36AI_BUILD_TESTS AND NOT ANDROID)
-    enable_testing()
+if(P36_BUILD_TESTS AND NOT ANDROID)
     add_subdirectory(tests)
-    add_executable(mentor_eval tools/mentor_eval.cpp)
+    add_executable(mentor_eval EXCLUDE_FROM_ALL tools/mentor_eval.cpp)
     target_link_libraries(mentor_eval PRIVATE p36_mentor)
-    target_compile_definitions(mentor_eval PRIVATE P36_MAIN_DIR="${P36_MAIN_DIR}" P36_AI_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
-endif()
-
-if(P36AI_BUILD_APP)
-    include(app.cmake)
+    target_compile_definitions(mentor_eval PRIVATE P36_MAIN_DIR="${PROJECT_SOURCE_DIR}")
 endif()

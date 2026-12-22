@@ -1,4 +1,4 @@
-// Разбор локального ИИ-наставника (0.2.0), вместо файла основного приложения: вывод словами, а не баллами.
+// Разбор бота (0.2.0): вывод словами, а не баллами.
 // Числа модели такого размера ненадёжны, поэтому игрок видит «Верно», «Частично верно», «Неверно» и почему.
 import QtQuick
 import QtQuick.Controls.Basic
@@ -9,17 +9,17 @@ Column {
     property bool waiting: false
     property var feedback: null
     readonly property bool ready: !!(feedback && feedback.ok)
-    function tintFor(score) { return [Theme.partialSoft, Theme.accentSoft, Theme.goodSoft][LocalAi.levelIndex(score)] }
+    function tintFor(score) { return [Theme.partialSoft, Theme.accentSoft, Theme.goodSoft][Bot.levelIndex(score)] }
     width: parent ? parent.width : 300
     spacing: Theme.gap
     visible: waiting || !!feedback
 
-    SectionLabel { text: App.t("ui.llm.mentor") }
+    SectionLabel { text: App.t("ui.bot.review") }
     Column {
         width: parent.width; spacing: 6; visible: box.waiting
-        Text { width: parent.width; wrapMode: Text.Wrap; text: LocalAi.statusText
+        Text { width: parent.width; wrapMode: Text.Wrap; text: Bot.statusText
             font.pixelSize: Theme.fontBody; color: Theme.inkSoft }
-        ProgressBar { width: parent.width; value: LocalAi.progress }
+        ProgressBar { width: parent.width; value: Bot.progress }
         Text { width: parent.width; wrapMode: Text.Wrap; text: App.t("ui.mentor.wait_note")
             font.pixelSize: Theme.fontSmall; color: Theme.muted }
     }

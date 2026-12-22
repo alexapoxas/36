@@ -1,5 +1,5 @@
-// Проверка наставника на компьютере: mentor_eval <модель.gguf> <случаи.json> [ai_config.json]
-// Печатает вывод, уверенность по каждому вопросу и время. По этим числам подбираются пороги ai_config.json.
+// Проверка наставника на компьютере: mentor_eval <модель.gguf> <случаи.json> [bot_config.json]
+// Печатает вывод, уверенность по каждому вопросу и время. По этим числам подбираются пороги bot_config.json.
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -20,18 +20,17 @@ static std::string slurp(const std::string& p) {
 
 int main(int argc, char** argv) {
     if (argc < 3) return 2;
-    const std::string app = P36_MAIN_DIR, ai = P36_AI_DIR;
+    const std::string app = P36_MAIN_DIR;
     core::Log log;
     core::ContentRepository repo;
     repo.load(slurp(app + "/data/stratagems.json"), slurp(app + "/data/situations.json"), slurp(app + "/data/strategies.json"), log);
     core::Localizer lang;
     auto words = nlohmann::json::parse(slurp(app + "/lang/ru_ru.json"));
-    words.update(nlohmann::json::parse(slurp(ai + "/lang/ai_ru_ru.json")));
     lang.loadLanguage("ru_ru", words.dump(), log);
     lang.setLanguage("ru_ru");
-    const auto aiCfg = nlohmann::json::parse(slurp(argc > 3 ? std::string(argv[3]) : ai + "/config/ai_config.json"));
+    const auto aiCfg = nlohmann::json::parse(slurp(argc > 3 ? std::string(argv[3]) : app + "/config/bot_config.json"));
     const auto gameText = slurp(app + "/config/game_config.json");
-    const auto prompts = ai::parsePrompts(slurp(ai + "/prompts/local_mentor.json"));
+    const auto prompts = ai::parsePrompts(slurp(app + "/prompts/bot_questions.json"));
     if (!prompts) { std::cerr << "prompts\n"; return 1; }
     const auto game = core::parseConfig(gameText);
     auto text = [&](const std::string& k) { return lang.tr(k); };
