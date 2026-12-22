@@ -1,36 +1,38 @@
 {
   "_note": "Все значения помечены статусом. Значения со статусом open - временные, решение не принято (см. docs/decisions.md). Менять только здесь, не в коде.",
-
   "default_language": "ru_ru",
-
   "unlock": {
-    "_status": "open (Q-01)",
-    "min_studied_stratagems": 2,
-    "require_first_strategy_found_in_3_1": true
+    "_status": "approved for 1.0.0 (ответ Fil А7, 2026-12-20; закрывает Q-01)",
+    "recognition_min_studied": 1,
+    "strategies_min_studied": 2,
+    "practice_min_opened_strategies": 1,
+    "game_min_completed_practices": 1
   },
-
   "study_order": {
     "_status": "approved (spec 3.2, 7.6)",
     "recommended_direction": "descending",
     "first_stratagem": 36
   },
-
   "text_limits": {
-    "_status": "approved (spec 5.1)",
+    "_status": "approved (spec 5.1); mode5_* утверждены для 1.0.0 (ответ Fil А9, 2026-12-20; закрывает W-06, W-A5)",
     "mode4_warning_chars": 10000,
-    "mode4_hard_limit_chars": 25000
+    "mode4_hard_limit_chars": 25000,
+    "mode5_warning_chars": 10000,
+    "mode5_hard_limit_chars": 25000
   },
-
+  "tokens": {
+    "_status": "бета 0.1.0, ответ Fil (п. 1): система токенов подключена формально — каждый день начисляется daily_grant, действия стоят token_costs (0,000001), то есть фактически бесконечно. Лимиты и монетизация — в 1.0.0 (Q-07)",
+    "daily_grant": 1
+  },
   "token_costs": {
-    "_status": "open (Q-04, Q-07); in 1.0.0 every undefined cost is 0",
-    "default": 0,
-    "mode4_feedback": 0,
-    "mode5_check": 0,
-    "mode5_prepared_analysis": 0
+    "_status": "бета 0.1.0: каждое действие с токенами стоит 0,000001 (п. 1)",
+    "default": 1e-06,
+    "mode4_feedback": 1e-06,
+    "mode5_check": 1e-06,
+    "mode5_prepared_analysis": 1e-06
   },
-
   "scoring": {
-    "_status": "open (Q-05)",
+    "_status": "бета 0.1.0, ответ Fil (п. 2, Q-05): веса критериев равные. «Соответствие плана стратегии» — отдельная оценка, в общий балл не входит",
     "scale_min": 1,
     "scale_max": 100,
     "mode4_weights": {
@@ -47,13 +49,24 @@
     },
     "plan_matches_strategy_affects_total": false
   },
-
   "task_selection": {
-    "_status": "open (Q-06)",
+    "_status": "бета 0.1.0, ответ Fil (п. 15): режим 2 и 3.2 — полный круг без повторов (cycle_modes; круг хранится в профиле, после прохождения всех задач начинается заново). Режимы 4 и 5 — случайно без recent_exclude_count последних (0.0.38). region_priority — ЭКСПЕРИМЕНТ (0.1.01: приоритет всем не китайским задачам — europe и world): ситуации с regions из списка выпадают чаще в weight раз; enabled=false выключает",
     "mode3_2_order": "random",
-    "mode3_2_allow_repeats": true
+    "mode3_2_allow_repeats": true,
+    "cycle_modes": [
+      "2",
+      "3.2"
+    ],
+    "recent_exclude_count": 3,
+    "region_priority": {
+      "enabled": true,
+      "regions": [
+        "europe",
+        "world"
+      ],
+      "weight": 3
+    }
   },
-
   "version_1_0_0_limits": {
     "_status": "approved (spec 4.3.4, 5.1, 10)",
     "mode3_2_partially_correct": false,
@@ -62,5 +75,90 @@
     "mode6": "stub",
     "google_auth": false,
     "sync": false
+  },
+  "construction_match": {
+    "_status": "0.0.38, ответ Fil А1 (W-01): стратегия-элемент приравнивается к своему составу; порядок в параллельном блоке не важен, вложенные одинаковые блоки схлопываются",
+    "parallel_order_matters": false,
+    "flatten_nested_blocks": true,
+    "expand_strategy_leaves": true
+  },
+  "constructor": {
+    "_status": "alpha (docs/alpha-decisions.md, раздел 5): повтор стратагемы запрещён",
+    "allow_repeated_stratagems": false
+  },
+  "strategy_guess_matching": {
+    "_status": "open (alpha 0.0.1, may change in 1.0.1); format: data/schemas/strategy.schema.json, keyword_group_keys",
+    "close_min_share": 0.4,
+    "right_min_share": 0.7,
+    "synonym_separator": "|"
+  },
+  "study_card": {
+    "_status": "approved (docs/alpha-decisions.md, раздел 3: максимум 3 примера в карточке стратагемы); 0.0.373",
+    "max_examples": 3
+  },
+  "meta_stratagem": {
+    "_status": "0.0.378 + 0.0.38, решения Fil (2026-12-20): стратагема 35 «Цепь уловок» описывает саму механику построения стратегий. Режим 3 при входе предлагает её изучить (один раз за запуск, пока не изучена). В режимах 3–6 её нет в выборе (3.1.1 и конструктор), стратегий с ней нет в выборе конструктора, а задачи с ней в эталоне не выдаются (3.2, 4, 5) — ответ А5. 0 / пустой список — выключить",
+    "mode3_suggest_stratagem_id": 35,
+    "modes_3_6_excluded_stratagem_ids": [
+      35
+    ]
+  },
+  "explore": {
+    "_status": "0.0.38, ответ Fil А2 (W-A1, W-03): простой выбор в 3.1.1 — не больше max_selected стратагем; порядок нажатий — порядок «затем». Сначала ищется последовательная стратегия, затем параллельная (её предлагается собрать в конструкторе)",
+    "max_selected": 2
+  },
+  "practice_check": {
+    "_status": "0.0.38, ответ Fil А3 (W-A4): режим 4 без LLM — «совпадает», «близко к эталону», «отличается». Близко: те же стратагемы в другом порядке или связи, либо в решении есть не меньше partial_min_share стратагем эталона",
+    "partial_min_share": 0.5
+  },
+  "content_placeholders": {
+    "_status": "0.0.38, ответ Fil А12: все заглушки видны в приложении, чтобы автор видел и дополнял их. Строки lang со значением из values не показываются игроку; сейчас список пуст. Чтобы снова скрывать, вернуть [\"TODO\", \"???\"]",
+    "values": []
+  },
+  "llm_check": {
+    "_status": "0.2.0 (решение Fil): по умолчанию проверяет бот — модель внутри приложения, без интернета (настройки в bot_config.json). 0.1.02 (решение Fil): ИИ-наставник в режимах 4–6. Встроенный бот без ИИ работает всегда; ИИ добавляет разбор и оценки, если игрок в «Настройках» выбрал поставщика и ввёл СВОЙ ключ (хранится на устройстве; ключа разработчика в приложении нет). provider — поставщик по умолчанию; providers — профили: api (anthropic | openai — OpenAI-совместимый), адрес, недорогая модель по умолчанию (игрок может указать свою). Лимиты беты: поле игрока до 5000 знаков, рекомендовано 3000 (W-L1). Q-04, Q-07 — в 1.0.0. enabled=false выключает ИИ",
+    "enabled": true,
+    "provider": "bot",
+    "providers": {
+      "bot": {
+        "api": "local",
+        "url": "local://bot",
+        "model": "qwen3.5-2b",
+        "max_tokens_field": ""
+      },
+      "claude": {
+        "api": "anthropic",
+        "url": "https://api.anthropic.com/v1/messages",
+        "model": "claude-haiku-5-5",
+        "max_tokens_field": "max_tokens"
+      },
+      "openai": {
+        "api": "openai",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "model": "gpt-5-mini",
+        "max_tokens_field": "max_completion_tokens"
+      },
+      "deepseek": {
+        "api": "openai",
+        "url": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-chat",
+        "max_tokens_field": "max_tokens"
+      },
+      "custom": {
+        "api": "openai",
+        "url": "",
+        "model": "",
+        "max_tokens_field": "max_tokens"
+      }
+    },
+    "api_version": "2026-10-21",
+    "effort": "low",
+    "max_request_chars": 30000,
+    "max_user_field_chars": 5000,
+    "recommended_user_field_chars": 3000,
+    "max_context_field_chars": 2000,
+    "max_response_chars": 6000,
+    "max_output_tokens": 4000,
+    "timeout_ms": 60000
   }
 }

@@ -1,0 +1,45 @@
+# Бот: локальный ИИ без интернета (0.2.0). Подключается из корневого CMakeLists.txt.
+# Здесь движок llama.cpp, модель и наставник; экраны, тексты и настройки — в src/, lang/, config/ и prompts/.
+include(model.cmake)
+
+# ---- llama.cpp ----
+set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
+set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
+set(GGML_LLAMAFILE OFF CACHE BOOL "" FORCE)
+set(GGML_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(GGML_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(LLAMA_ALL_WARNINGS OFF CACHE BOOL "" FORCE)
+if(ANDROID AND ANDROID_ABI STREQUAL "arm64-v8a")
+    # Несколько вариантов расчёта: на старых процессорах работает базовый, на новых — быстрый.
+    set(BUILD_SHARED_LIBS ON)
+    set(GGML_BACKEND_DL ON CACHE BOOL "" FORCE)
+    set(GGML_CPU_ALL_VARIANTS ON CACHE BOOL "" FORCE)
+else()
+    set(BUILD_SHARED_LIBS OFF)
+    if(NOT ANDROID)
+        set(GGML_NATIVE ON CACHE BOOL "" FORCE)
+    endif()
+endif()
+# Движок без оптимизации в десятки раз медленнее, поэтому он оптимизирован и в сборке Debug.
+set(P36AI_SAVED_C "${CMAKE_C_FLAGS_DEBUG}")
+set(P36AI_SAVED_CXX "${CMAKE_CXX_FLAGS_DEBUG}")
+if(NOT MSVC)
+    set(CMAKE_C_FLAGS_DEBUG "-O3 -DNDEBUG")
+    set(CMAKE_CXX_FLAGS_DEBUG "-O3 -DNDEBUG")
+endif()
+add_subdirectory(third_party/llama.cpp EXCLUDE_FROM_ALL)
+set(CMAKE_C_FLAGS_DEBUG "${P36AI_SAVED_C}")
+set(CMAKE_CXX_FLAGS_DEBUG "${P36AI_SAVED_CXX}")
+unset(BUILD_SHARED_LIBS)
+
+add_library(p36_mentor STATIC src/llama_engine.h src/llama_engine.cpp src/mentor.h src/mentor.cpp)
+target_include_directories(p36_mentor PUBLIC src)
+target_link_libraries(p36_mentor PUBLIC p36_logic p36_llm llama)
+set_target_properties(p36_mentor PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+if(P36_BUILD_TESTS AND NOT ANDROID)
+    add_subdirectory(tests)
+    add_executable(mentor_eval EXCLUDE_FROM_ALL tools/mentor_eval.cpp)
+    target_link_libraries(mentor_eval PRIVATE p36_mentor)
+    target_compile_definitions(mentor_eval PRIVATE P36_MAIN_DIR="${PROJECT_SOURCE_DIR}")
+endif()
