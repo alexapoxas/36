@@ -1,0 +1,20 @@
+{
+  "_note": "Не запрос к модели, а упаковка данных: основное приложение подставляет поля, src/mentor.cpp разбирает их по меткам. Порядок меток не менять.",
+  "prompt_id": "mode4_feedback",
+  "version": 1,
+  "mode": 4,
+  "truncation_marker": " […]",
+  "system": [
+    "local"
+  ],
+  "user": [
+    "<<<mode>>>4",
+    "<<<situation>>>{{situation}}",
+    "<<<goal>>>{{goal}}",
+    "<<<prepared_analysis>>>{{prepared_analysis}}",
+    "<<<reference_solution>>>{{reference_solution}}",
+    "<<<reference_explanation>>>{{reference_explanation}}",
+    "<<<user_solution>>>{{user_solution}}",
+    "<<<user_plan>>>{{user_text}}"
+  ]
+}

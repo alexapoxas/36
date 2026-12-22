@@ -1,0 +1,23 @@
+# Модель наставника: Qwen3.5 2B, сжатие Q4_K_M, 1,28 ГБ, лицензия Apache 2.0.
+# Файл лежит в ai/models/mentor.gguf и в git не хранится. Нет файла — скачивается один раз с проверкой суммы
+# (официальный образ ai/qwen3.5:2b-q4_K_M из Docker Hub через зеркало Google).
+set(P36AI_MODEL_SHA256 aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223)
+set(P36AI_MODEL_URL "https://mirror.gcr.io/v2/ai/qwen3.5/blobs/sha256:${P36AI_MODEL_SHA256}" CACHE STRING "Адрес модели")
+set(P36AI_MODEL_FILE "${CMAKE_CURRENT_SOURCE_DIR}/models/mentor.gguf")
+if(NOT EXISTS "${P36AI_MODEL_FILE}" AND P36AI_DOWNLOAD_MODEL)
+    message(STATUS "Скачиваю модель (1,28 ГБ), это займёт несколько минут: ${P36AI_MODEL_URL}")
+    file(DOWNLOAD "${P36AI_MODEL_URL}" "${P36AI_MODEL_FILE}.part" SHOW_PROGRESS STATUS DL)
+    list(GET DL 0 DL_CODE)
+    if(DL_CODE EQUAL 0)
+        file(SHA256 "${P36AI_MODEL_FILE}.part" DL_SUM)
+    endif()
+    if(DL_CODE EQUAL 0 AND DL_SUM STREQUAL P36AI_MODEL_SHA256)
+        file(RENAME "${P36AI_MODEL_FILE}.part" "${P36AI_MODEL_FILE}")
+    else()
+        file(REMOVE "${P36AI_MODEL_FILE}.part")
+        message(WARNING "Модель не скачалась (${DL}). Скачайте файл по адресу выше браузером и положите как ${P36AI_MODEL_FILE}.")
+    endif()
+endif()
+if(NOT EXISTS "${P36AI_MODEL_FILE}")
+    message(WARNING "Нет файла модели: приложение соберётся, но ИИ-наставник в нём будет недоступен.")
+endif()

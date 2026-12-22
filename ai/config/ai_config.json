@@ -1,0 +1,55 @@
+{
+  "_note": "Настройки локального ИИ-наставника 0.2.0. Раздел game_config накладывается при сборке на ../config/game_config.json, остальное читает src/mentor.cpp.",
+  "engine": {
+    "_status": "threads = 0: по числу быстрых ядер, не больше max_threads. repack_min_ram_mb: с какого объёма памяти телефона держать ускоряющую копию модели (плюс около 1,3 ГБ)",
+    "context_tokens": 4096,
+    "batch_tokens": 128,
+    "threads": 0,
+    "max_threads": 4,
+    "repack_min_ram_mb": 7000,
+    "chat_begin": "<|im_start|>system\n",
+    "chat_middle": "<|im_end|>\n<|im_start|>user\n",
+    "chat_end": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+  },
+  "mentor": {
+    "_status": "пороги уверенности ln(да/нет) подобраны tools/mentor_eval для выбранной модели",
+    "analysis_yes": -0.7,
+    "analysis_no": -1,
+    "score_yes": 100,
+    "score_partly": 50,
+    "score_no": 1,
+    "max_essence_chars": 300,
+    "max_reference_chars": 700,
+    "min_text_chars": 40,
+    "timeout_ms": 900000,
+    "plan_step_min": -2.0,
+    "plan_goal_min": 0.0,
+    "plan_goal_min_free": -0.6
+  },
+  "game_config": {
+    "_status": "Накладывается на ../config/game_config.json. Критерии — только те, что проверяет локальная модель; поля игрока короче, чтобы проверка шла быстрее",
+    "scoring": {
+      "mode4_weights": {
+        "construction_logic": 1
+      },
+      "mode5_weights": {
+        "analysis_quality": 1,
+        "construction_logic": 1,
+        "plan_quality": 1
+      }
+    },
+    "llm_check": {
+      "provider": "custom",
+      "max_user_field_chars": 1500,
+      "recommended_user_field_chars": 800,
+      "providers": {
+        "custom": {
+          "api": "openai",
+          "url": "local://mentor",
+          "model": "local",
+          "max_tokens_field": "max_tokens"
+        }
+      }
+    }
+  }
+}
